@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certified Natural Blue Sapphire (Neelam) — Jonmochakra Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --saffron:#FF7A1A;
+  --saffron-deep:#E85D04;
+  --saffron-light:#FFB27A;
+  --night:#241B3A;
+  --night-2:#332352;
+  --gold:#D4AF37;
+  --cream:#FFF6EC;
+  --cream-2:#FFEEDD;
+  --ink:#2B1B2E;
+  --ink-soft:#6B5A6E;
+  --white:#FFFFFF;
+  --green:#2E7D32;
+  --green-bg:#E8F5E9;
+  --radius:16px;
+  --shadow:0 8px 24px rgba(43,27,46,0.08);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+ 
+}
+a{text-decoration:none;color:inherit;}
+
+/* ---------- HEADER & NAVBAR ---------- */
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,246,236,0.95);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(43,27,46,0.08);
+}
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 24px;max-width:1240px;margin:0 auto;gap:16px;
+}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Cinzel',serif;font-weight:700;font-size:20px;color:var(--night);}
+.logo .mark{
+  width:32px;height:32px;border-radius:50%;
+  background:conic-gradient(from 0deg,var(--saffron),var(--gold),var(--saffron-deep),var(--saffron));
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;
+}
+.nav-links{display:flex;gap:24px;font-size:14px;font-weight:500;color:var(--ink-soft);}
+.nav-links a:hover, .nav-links a.active{color:var(--saffron-deep);}
+
+.cart-icon-btn{
+  position:relative;background:var(--white);padding:8px 16px;border-radius:999px;
+  border:1.5px solid rgba(43,27,46,0.12);font-size:13.5px;font-weight:600;
+  color:var(--night);display:flex;align-items:center;gap:6px;cursor:pointer;
+  transition:all .2s ease;
+}
+.cart-icon-btn:hover{border-color:var(--saffron-deep);}
+.cart-badge{
+  background:var(--saffron-deep);color:#fff;font-size:11px;font-weight:700;
+  padding:2px 7px;border-radius:999px;transition:transform .2s;
+}
+
+/* ---------- PRODUCT MAIN SECTION ---------- */
+.product-detail-container{
+  max-width:1240px;margin:30px auto;padding:0 24px;
+  display:grid;grid-template-columns:460px 1fr;gap:40px;
+}
+@media(max-width:960px){.product-detail-container{grid-template-columns:1fr;}}
+
+/* ---------- GALLERY & MAGNIFIER ---------- */
+.gallery-wrapper{display:flex;gap:16px;}
+@media(max-width:500px){.gallery-wrapper{flex-direction:column-reverse;}}
+
+.thumbnails-column{display:flex;flex-direction:column;gap:12px;}
+@media(max-width:500px){.thumbnails-column{flex-direction:row;}}
+
+.thumb-img{
+  width:68px;height:68px;border-radius:12px;object-fit:cover;
+  border:2px solid transparent;cursor:pointer;background:var(--white);
+  box-shadow:var(--shadow);transition:all .2s;
+}
+.thumb-img:hover, .thumb-img.active{
+  border-color:var(--saffron-deep);transform:scale(1.05);
+}
+
+.main-image-container{
+  position:relative;width:360px;height:400px;
+  background:var(--white);border-radius:var(--radius);
+  border:1px solid rgba(43,27,46,0.08);box-shadow:var(--shadow);
+  overflow:hidden;cursor:crosshair;
+}
+.main-image-container img{
+  width:100%;height:100%;object-fit:contain;padding:16px;
+  transition:transform 0.1s ease-out;
+}
+
+/* FLIPKART MAGNIFIER LENS / ZOOM AREA */
+.zoom-result{
+  position:absolute;top:0;left:380px;width:400px;height:400px;
+  background:var(--white);border:1px solid rgba(43,27,46,0.15);
+  border-radius:var(--radius);box-shadow:0 12px 36px rgba(0,0,0,0.15);
+  display:none;z-index:90;background-repeat:no-repeat;
+}
+
+/* ---------- DETAILS COLUMN ---------- */
+.details-column{display:flex;flex-direction:column;}
+
+.product-category-tag{
+  font-size:12px;font-weight:700;color:var(--saffron-deep);
+  text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;
+}
+.product-main-title{
+  font-family:'Cinzel',serif;font-size:26px;color:var(--night);
+  line-height:1.3;margin-bottom:8px;
+}
+
+.rating-row{
+  display:flex;align-items:center;gap:12px;margin-bottom:16px;
+}
+.rating-badge{
+  background:var(--green);color:#fff;font-size:12px;font-weight:700;
+  padding:3px 8px;border-radius:6px;display:flex;align-items:center;gap:4px;
+}
+.rating-count{font-size:13px;color:var(--ink-soft);}
+
+/* PRICE & DISCOUNT BANNER */
+.price-container{
+  background:var(--white);padding:16px 20px;border-radius:var(--radius);
+  border:1px solid rgba(43,27,46,0.08);margin-bottom:20px;
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+}
+.price-current{font-size:28px;font-weight:700;color:var(--night);}
+.price-mrp{font-size:15px;color:var(--ink-soft);text-decoration:line-through;}
+.discount-pill{
+  background:var(--green-bg);color:var(--green);font-size:13px;
+  font-weight:700;padding:4px 10px;border-radius:6px;
+}
+
+/* TIMER & SHIPPING BOX */
+.shipping-timer-box{
+  background:linear-gradient(135deg, var(--cream-2), #FFF0E0);
+  border:1.5px dashed var(--saffron-light);border-radius:var(--radius);
+  padding:14px 18px;margin-bottom:24px;display:flex;align-items:center;gap:12px;
+}
+.timer-icon{font-size:24px;}
+.shipping-text{font-size:13.5px;color:var(--night);}
+.shipping-text strong{color:var(--saffron-deep);}
+.countdown-clock{
+  display:inline-block;background:var(--night);color:var(--gold);
+  padding:2px 8px;border-radius:6px;font-family:monospace;font-weight:700;
+}
+
+/* QUANTITY & ACTIONS */
+.action-section{
+  display:flex;align-items:center;gap:16px;margin-bottom:30px;flex-wrap:wrap;
+}
+.qty-picker{
+  display:flex;align-items:center;background:var(--white);
+  border:1.5px solid rgba(43,27,46,0.15);border-radius:999px;overflow:hidden;
+}
+.qty-btn{
+  width:36px;height:36px;border:none;background:transparent;
+  font-size:16px;font-weight:700;cursor:pointer;color:var(--night);
+}
+.qty-btn:hover{background:var(--cream-2);}
+.qty-val{width:36px;text-align:center;font-size:14px;font-weight:600;}
+
+.btn-buy-now{
+  background:linear-gradient(135deg,var(--saffron),var(--saffron-deep));
+  color:#fff;border:none;padding:12px 28px;border-radius:999px;
+  font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(232,93,4,0.25);
+  transition:transform .2s;
+}
+.btn-buy-now:hover{transform:translateY(-2px);}
+
+.btn-add-cart-outline{
+  background:var(--white);color:var(--night);border:2px solid var(--night);
+  padding:10px 24px;border-radius:999px;font-size:14px;font-weight:700;
+  cursor:pointer;transition:all .2s;
+}
+.btn-add-cart-outline:hover{background:var(--night);color:#fff;}
+
+.btn-add-cart-outline.added{
+  background:var(--green);color:#fff;border-color:var(--green);
+}
+
+/* SPECIFICATIONS TABLE */
+.specs-section{
+  background:var(--white);border-radius:var(--radius);
+  padding:24px;box-shadow:var(--shadow);border:1px solid rgba(43,27,46,0.06);
+  margin-bottom:40px;
+}
+.section-heading{
+  font-family:'Cinzel',serif;font-size:18px;color:var(--night);
+  margin-bottom:16px;border-bottom:2px solid var(--cream-2);padding-bottom:8px;
+}
+.specs-grid{
+  display:grid;grid-template-columns:140px 1fr;row-gap:12px;font-size:13.5px;
+}
+.spec-label{color:var(--ink-soft);font-weight:500;}
+.spec-value{color:var(--night);font-weight:600;}
+
+/* COMPARISON TAB & TABLE */
+.compare-section{
+  max-width:1240px;margin:0 auto;padding:0 24px;
+}
+.compare-table-wrapper{
+  background:var(--white);border-radius:var(--radius);padding:24px;
+  box-shadow:var(--shadow);border:1px solid rgba(43,27,46,0.06);overflow-x:auto;
+}
+.compare-table{
+  width:100%;border-collapse:collapse;text-align:left;font-size:13.5px;
+}
+.compare-table th, .compare-table td{
+  padding:14px 16px;border-bottom:1px solid rgba(43,27,46,0.08);
+}
+.compare-table th{
+  background:var(--cream);font-family:'Cinzel',serif;color:var(--night);
+}
+.highlight-row{background:var(--cream-2);font-weight:600;}
+footer {
+  background: var(--night);
+  color: var(--cream);
+  padding: 60px 24px 24px;
+  border-top: 2px solid var(--gold);
+  font-family: 'Poppins', sans-serif;
+}
+
+.footer-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-brand .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--gold);
+  text-decoration: none;
+  margin-bottom: 14px;
+}
+
+.footer-brand .logo .mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #FF7A1A, var(--gold), var(--saffron-deep), #FF7A1A);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 14px;
+}
+
+.footer-brand p {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.6;
+  max-width: 320px;
+  margin-bottom: 20px;
+}
+
+.social-links {
+  display: flex;
+  gap: 12px;
+}
+
+.social-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  font-size: 14px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border: 1px solid rgba(212, 175, 85, 0.2);
+}
+
+.social-icon:hover {
+  background: var(--saffron-deep);
+  color: #fff;
+  border-color: transparent;
+}
+
+.footer-col h4 {
+  font-family: 'Cinzel', serif;
+  font-size: 16px;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-links a {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: var(--saffron-light);
+}
+
+.footer-bottom {
+  max-width: 1240px;
+  margin: 24px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.payment-badge {
+  display: flex;
+  gap: 8px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+/* RESPONSIVE LAYOUT */
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo"><span class="mark">✦</span> Jonmochakra</a>
+    <nav class="nav-links">
+      <a href="interface.html">Interface</a>
+      <a href="services.html">Services</a>
+      <a href="talknow.html">Astrologers</a>
+      <a href="shop.html" class="active">Shop</a>
+    </nav>
+    <a href="cart.html" class="cart-icon-btn">
+      🛒 Cart <span class="cart-badge" id="cartCount">0</span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <section class="product-detail-container">
+    
+    <!-- LEFT: GALLERY & MAGNIFIER -->
+    <div class="gallery-wrapper">
+      <div class="thumbnails-column">
+        <img class="thumb-img active" src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&auto=format&fit=crop&q=80" onclick="switchImage(this)" alt="Blue Sapphire Main">
+        <img class="thumb-img" src="https://images.unsplash.com/photo-1615655406736-b37c4fabf923?w=600&auto=format&fit=crop&q=80" onclick="switchImage(this)" alt="Blue Sapphire Cut View">
+        <img class="thumb-img" src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&auto=format&fit=crop&q=80" onclick="switchImage(this)" alt="Blue Sapphire Ring Mount">
+        <img class="thumb-img" src="https://images.unsplash.com/photo-1603561596112-0a132b757442?w=600&auto=format&fit=crop&q=80" onclick="switchImage(this)" alt="Lab Certificate Sample">
+      </div>
+
+      <div class="main-image-container" id="mainImgContainer" onmousemove="zoomImage(event)" onmouseleave="hideZoom()">
+        <img id="mainImage" src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&auto=format&fit=crop&q=80" alt="Certified Natural Blue Sapphire">
+        <div class="zoom-result" id="zoomResult"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: PRODUCT DETAILS & ACTIONS -->
+    <div class="details-column">
+      <div class="product-category-tag">100% Certified Gemstone • Saturn (Shani) Remedy</div>
+      <h1 class="product-main-title">Certified Natural Ceylon Blue Sapphire (Neelam) — 4.25 Ratti</h1>
+      
+      <div class="rating-row">
+        <div class="rating-badge">★ 4.9</div>
+        <div class="rating-count">320 Verified Ratings & 84 Customer Reviews</div>
+      </div>
+
+      <!-- PRICE BANNER -->
+      <div class="price-container">
+        <div class="price-current">₹4,999</div>
+        <div class="price-mrp">₹6,500</div>
+        <div class="discount-pill">23% OFF</div>
+      </div>
+
+      <!-- TIMER & EXPEDITED SHIPPING -->
+      <div class="shipping-timer-box">
+        <div class="timer-icon">⚡</div>
+        <div class="shipping-text">
+          Order within <span class="countdown-clock" id="timerClock">14:59</span> to get Express Dispatch by <strong>Tomorrow, 4 PM</strong>.
+        </div>
+      </div>
+
+      <!-- QUANTITY & ACTION BUTTONS -->
+      <div class="action-section">
+        <div class="qty-picker">
+          <button class="qty-btn" onclick="updateQty(-1)">-</button>
+          <div class="qty-val" id="qtyVal">1</div>
+          <button class="qty-btn" onclick="updateQty(1)">+</button>
+        </div>
+
+        <button class="btn-buy-now" onclick="triggerBuyNow()">⚡ Buy Now</button>
+        <button class="btn-add-cart-outline" id="addToCartBtn" onclick="handleCartClick()">🛒 Add to Cart</button>
+      </div>
+
+      <!-- SPECIFICATIONS -->
+      <div class="specs-section">
+        <div class="section-heading">Product Specifications</div>
+        <div class="specs-grid">
+          <div class="spec-label">Gemstone</div>
+          <div class="spec-value">Blue Sapphire (Neelam)</div>
+          <div class="spec-label">Origin</div>
+          <div class="spec-value">Ceylon (Sri Lanka)</div>
+          <div class="spec-label">Weight</div>
+          <div class="spec-value">4.25 Ratti (approx. 3.9 Carats)</div>
+          <div class="spec-label">Certification</div>
+          <div class="spec-value">Government Approved Gem Testing Lab</div>
+          <div class="spec-label">Ritual Status</div>
+          <div class="spec-value">Vedic Energized & Pran Pratishtha Completed</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- COMPARISON TABLE SECTION -->
+  <section class="compare-section">
+    <div class="specs-section">
+      <div class="section-heading">Compare with Similar Gemstones</div>
+      <div class="compare-table-wrapper">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Ceylon Blue Sapphire (This Item)</th>
+              <th>Yellow Sapphire (Pukhraj)</th>
+              <th>Red Coral (Moonga)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Ruling Planet</strong></td>
+              <td>Saturn (Shani)</td>
+              <td>Jupiter (Guru)</td>
+              <td>Mars (Mangal)</td>
+            </tr>
+            <tr class="highlight-row">
+              <td><strong>Price</strong></td>
+              <td>₹4,999</td>
+              <td>₹5,499</td>
+              <td>₹2,499</td>
+            </tr>
+            <tr>
+              <td><strong>Lab Certification</strong></td>
+              <td>Included (Govt. Authorized)</td>
+              <td>Included (Govt. Authorized)</td>
+              <td>Included</td>
+            </tr>
+            <tr>
+              <td><strong>Energized Status</strong></td>
+              <td>Pran Pratishtha Done</td>
+              <td>Pran Pratishtha Done</td>
+              <td>Pran Pratishtha Done</td>
+            </tr>
+            <tr>
+              <td><strong>Recommended Metal</strong></td>
+              <td>Silver / Panchdhatu</td>
+              <td>Gold / Brass</td>
+              <td>Copper / Silver</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- FOOTER HTML -->
+<footer>
+  <div class="footer-container">
+    <div class="footer-brand">
+      <a href="index.html" class="logo"><span class="mark">✦</span> Jonmochakra</a>
+      <p>India’s premier Vedic astrology portal delivering authentic horoscopes, certified remedies, live astrologer consultations, and sacred spiritual products.</p>
+      <div class="social-links">
+        <a href="#" class="social-icon" title="Facebook">f</a>
+        <a href="#" class="social-icon" title="YouTube">▶</a>
+        <a href="#" class="social-icon" title="Instagram">📷</a>
+        <a href="#" class="social-icon" title="Twitter">𝕏</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul class="footer-links">
+        <li><a href="interface.html">Interface</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="talknow.html">Talk to Astrologer</a></li>
+        <li><a href="shop.html">Astro Shop</a></li>
+        <li><a href="kundli.html">Free Kundli</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul class="footer-links">
+        <li><a href="kundli.html">Janam Kundli Report</a></li>
+        <li><a href="#">Kundli Matching</a></li>
+        <li><a href="#">Vastu Consultation</a></li>
+        <li><a href="#">Numerology Reading</a></li>
+        <li><a href="#">Daily Horoscope</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Support & Help</h4>
+      <ul class="footer-links">
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Refund Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">🔒 256-bit SSL Secure</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div>© 2026 Jonmochakra Astrology Services Private Limited. All Rights Reserved.</div>
+    <div class="payment-badge">
+      💳 UPI / NetBanking / Cards Accepted
+    </div>
+  </div>
+</footer>
+<script>
+// GALLERY THUMBNAIL SWITCHER
+function switchImage(element) {
+  document.querySelectorAll('.thumb-img').forEach(img => img.classList.remove('active'));
+  element.classList.add('active');
+  
+  const mainImg = document.getElementById('mainImage');
+  mainImg.src = element.src;
+}
+
+// FLIPKART-STYLE MAGNIFIER LENS
+function zoomImage(event) {
+  const container = document.getElementById('mainImgContainer');
+  const mainImg = document.getElementById('mainImage');
+  const zoomResult = document.getElementById('zoomResult');
+
+  const rect = container.getBoundingClientRect();
+  const x = event.clientX - rect.left;
+  const y = event.clientY - rect.top;
+
+  const xPercent = (x / container.offsetWidth) * 100;
+  const yPercent = (y / container.offsetHeight) * 100;
+
+  zoomResult.style.display = 'block';
+  zoomResult.style.backgroundImage = `url('${mainImg.src}')`;
+  zoomResult.style.backgroundSize = `${container.offsetWidth * 2.5}px ${container.offsetHeight * 2.5}px`;
+  zoomResult.style.backgroundPosition = `${xPercent}% ${yPercent}%`;
+}
+
+function hideZoom() {
+  document.getElementById('zoomResult').style.display = 'none';
+}
+
+// QUANTITY SELECTOR
+let currentQty = 1;
+function updateQty(change) {
+  currentQty = Math.max(1, currentQty + change);
+  document.getElementById('qtyVal').innerText = currentQty;
+}
+
+// COUNTDOWN TIMER
+let timeInSeconds = 15 * 60; // 15 minutes
+const clockElement = document.getElementById('timerClock');
+
+setInterval(() => {
+  if (timeInSeconds > 0) {
+    timeInSeconds--;
+    const mins = Math.floor(timeInSeconds / 60);
+    const secs = timeInSeconds % 60;
+    clockElement.innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+  }
+}, 1000);
+
+// DYNAMIC CART ADDITION & REDIRECT FLOW
+let cartCount = 0;
+let isAdded = false;
+
+function handleCartClick() {
+  const btn = document.getElementById('addToCartBtn');
+  const badge = document.getElementById('cartCount');
+
+  if (!isAdded) {
+    // First Click: Increment cart count and transform button state
+    cartCount += currentQty;
+    badge.innerText = cartCount;
+    
+    // Animate badge
+    badge.style.transform = 'scale(1.3)';
+    setTimeout(() => badge.style.transform = 'scale(1)', 200);
+
+    // Change button state
+    isAdded = true;
+    btn.classList.add('added');
+    btn.innerHTML = '🛒 Go to Cart ➔';
+  } else {
+    // Subsequent Click: Redirect to Cart Page
+    window.location.href = 'cart.html';
+  }
+}
+
+function triggerBuyNow() {
+  window.location.href = 'cart.html?checkout=true';
+}
+</script>
+
+</body>
+</html>

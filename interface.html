@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Janam Kundli & Astrology Report — Jonmochakra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --saffron:#FF7A1A;
+  --saffron-deep:#E85D04;
+  --saffron-light:#FFB27A;
+  --night:#241B3A;
+  --night-2:#332352;
+  --gold:#D4AF37;
+  --cream:#FFF6EC;
+  --cream-2:#FFEEDD;
+  --ink:#2B1B2E;
+  --ink-soft:#6B5A6E;
+  --white:#FFFFFF;
+  --green:#2E7D32;
+  --radius:16px;
+  --shadow:0 8px 24px rgba(43,27,46,0.08);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  
+}
+a{text-decoration:none;color:inherit;}
+
+/* ---------- NAVBAR (IDENTICAL TO SHOP.HTML) ---------- */
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,246,236,0.95);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(43,27,46,0.08);
+}
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 24px;max-width:1240px;margin:0 auto;gap:16px;
+}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Cinzel',serif;font-weight:700;font-size:20px;color:var(--night);}
+.logo .mark{
+  width:32px;height:32px;border-radius:50%;
+  background:conic-gradient(from 0deg,var(--saffron),var(--gold),var(--saffron-deep),var(--saffron));
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;
+}
+.nav-links{display:flex;gap:24px;font-size:14px;font-weight:500;color:var(--ink-soft);}
+.nav-links a:hover, .nav-links a.active{color:var(--saffron-deep);}
+
+.cart-icon-btn{
+  position:relative;background:var(--white);padding:8px 16px;border-radius:999px;
+  border:1.5px solid rgba(43,27,46,0.12);font-size:13.5px;font-weight:600;
+  color:var(--night);display:flex;align-items:center;gap:6px;cursor:pointer;
+  transition:all .2s ease;
+}
+.cart-icon-btn:hover{border-color:var(--saffron-deep);color:var(--saffron-deep);}
+.cart-badge{
+  background:var(--saffron-deep);color:#fff;font-size:11px;font-weight:700;
+  padding:2px 7px;border-radius:999px;
+}
+
+/* ---------- HERO BANNER ---------- */
+.hero-banner{
+  background:linear-gradient(135deg, var(--night), var(--night-2));
+  color:#fff;padding:36px 24px;text-align:center;
+}
+.hero-banner h1{font-family:'Cinzel',serif;font-size:28px;margin-bottom:6px;}
+.hero-banner p{font-size:14px;color:rgba(255,255,255,0.8);max-width:600px;margin:0 auto;}
+
+/* ---------- MAIN LAYOUT ---------- */
+.main-wrapper{max-width:1100px;margin:30px auto;padding:0 24px;}
+
+/* ---------- FORM CARD ---------- */
+.kundli-form-card{
+  background:var(--white);border-radius:var(--radius);padding:32px;
+  box-shadow:var(--shadow);border:1px solid rgba(43,27,46,0.06);
+}
+.form-title{font-family:'Cinzel',serif;font-size:20px;color:var(--night);margin-bottom:20px;text-align:center;}
+
+.form-grid{
+  display:grid;grid-template-columns:repeat(2, 1fr);gap:20px;
+}
+@media(max-width:768px){.form-grid{grid-template-columns:1fr;}}
+
+.form-group{display:flex;flex-direction:column;gap:6px;}
+.form-group label{font-size:13px;font-weight:600;color:var(--night);}
+.form-group input, .form-group select{
+  padding:12px 16px;border-radius:10px;border:1.5px solid rgba(43,27,46,0.12);
+  font-size:14px;outline:none;font-family:inherit;background:var(--cream);
+  transition:border-color .2s;
+}
+.form-group input:focus, .form-group select:focus{border-color:var(--saffron-deep);background:#fff;}
+
+.btn-generate{
+  grid-column:1/-1;background:linear-gradient(135deg,var(--saffron),var(--saffron-deep));
+  color:#fff;border:none;padding:14px;border-radius:999px;font-size:15px;
+  font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(232,93,4,0.25);
+  margin-top:10px;transition:transform .2s;
+}
+.btn-generate:hover{transform:translateY(-2px);}
+
+/* ---------- RESULT SECTION ---------- */
+.result-container{display:none;margin-top:40px;}
+.result-container.active{display:block;}
+
+.astro-badges-grid{
+  display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:16px;
+  margin-bottom:30px;
+}
+.badge-card{
+  background:var(--white);padding:18px;border-radius:var(--radius);
+  border:1px solid rgba(43,27,46,0.08);box-shadow:var(--shadow);text-align:center;
+}
+.badge-label{font-size:11px;font-weight:700;color:var(--saffron-deep);text-transform:uppercase;letter-spacing:0.5px;}
+.badge-value{font-family:'Cinzel',serif;font-size:20px;font-weight:700;color:var(--night);margin-top:4px;}
+
+/* ---------- TABS ---------- */
+.tabs-header{
+  display:flex;gap:10px;overflow-x:auto;padding-bottom:10px;
+  scrollbar-width:none;border-bottom:2px solid rgba(43,27,46,0.08);margin-bottom:24px;
+}
+.tabs-header::-webkit-scrollbar{display:none;}
+
+.tab-btn{
+  white-space:nowrap;padding:10px 20px;border-radius:999px;
+  background:var(--white);border:1px solid rgba(43,27,46,0.1);
+  font-size:13.5px;font-weight:600;color:var(--ink-soft);cursor:pointer;
+  transition:all .2s;
+}
+.tab-btn.active{
+  background:var(--night);color:var(--gold);border-color:transparent;
+  box-shadow:0 4px 12px rgba(36,27,58,0.2);
+}
+
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+
+.chart-card-grid{
+  display:grid;grid-template-columns:320px 1fr;gap:24px;
+}
+footer {
+  background: var(--night);
+  color: var(--cream);
+  padding: 60px 24px 24px;
+  border-top: 2px solid var(--gold);
+  font-family: 'Poppins', sans-serif;
+}
+
+.footer-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-brand .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--gold);
+  text-decoration: none;
+  margin-bottom: 14px;
+}
+
+.footer-brand .logo .mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #FF7A1A, var(--gold), var(--saffron-deep), #FF7A1A);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 14px;
+}
+
+.footer-brand p {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.6;
+  max-width: 320px;
+  margin-bottom: 20px;
+}
+
+.social-links {
+  display: flex;
+  gap: 12px;
+}
+
+.social-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  font-size: 14px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border: 1px solid rgba(212, 175, 85, 0.2);
+}
+
+.social-icon:hover {
+  background: var(--saffron-deep);
+  color: #fff;
+  border-color: transparent;
+}
+
+.footer-col h4 {
+  font-family: 'Cinzel', serif;
+  font-size: 16px;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-links a {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: var(--saffron-light);
+}
+
+.footer-bottom {
+  max-width: 1240px;
+  margin: 24px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.payment-badge {
+  display: flex;
+  gap: 8px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+/* RESPONSIVE LAYOUT */
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+}
+@media(max-width:800px){.chart-card-grid{grid-template-columns:1fr;}}
+
+.chart-svg-box{
+  background:var(--white);padding:20px;border-radius:var(--radius);
+  border:2px solid var(--saffron-deep);box-shadow:var(--shadow);text-align:center;
+}
+.kundli-svg{width:100%;height:260px;}
+
+.report-card{
+  background:var(--white);padding:24px;border-radius:var(--radius);
+  border:1px solid rgba(43,27,46,0.08);box-shadow:var(--shadow);
+}
+.report-card h3{font-family:'Cinzel',serif;font-size:18px;color:var(--night);margin-bottom:10px;}
+.report-card p{font-size:13.5px;color:var(--ink);line-height:1.6;margin-bottom:14px;}
+
+.bullet-list{list-style:none;padding:0;}
+.bullet-list li{
+  font-size:13px;color:var(--ink);margin-bottom:8px;padding-left:20px;position:relative;
+}
+.bullet-list li::before{
+  content:'✦';position:absolute;left:0;color:var(--saffron-deep);font-size:12px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo"><span class="mark">✦</span> Jonmochakra</a>
+    <nav class="nav-links">
+      <a href="interface.html">Interface</a>
+      <a href="service.html">Services</a>
+      <a href="talknow.html">Astrologers</a>
+      <a href="shop.html">Shop</a>
+    </nav>
+    <a href="cart.html" class="cart-icon-btn">
+      🛒 Cart <span class="cart-badge" id="cartCount">0</span>
+    </a>
+  </div>
+</header>
+
+<section class="hero-banner">
+  <h1>Free Janam Kundli & Astrology Horoscope</h1>
+  <p>Get instant accurate birth chart, Rashi, Lagna, Lal Kitab remedies, Love & Progeny predictions in your preferred language.</p>
+</section>
+
+<main class="main-wrapper">
+  
+  <!-- KUNDLI INPUT FORM -->
+  <div class="kundli-form-card">
+    <h2 class="form-title">Enter Your Birth Details</h2>
+    <form id="kundliForm" onsubmit="generateKundli(event)">
+      <div class="form-grid">
+        
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="userName" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group">
+          <label>Gender</label>
+          <select id="userGender" required>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Date of Birth</label>
+          <input type="date" id="userDob" required>
+        </div>
+
+        <div class="form-group">
+          <label>Time of Birth</label>
+          <input type="time" id="userTime" required>
+        </div>
+
+        <div class="form-group">
+          <label>Place of Birth (City, State)</label>
+          <input type="text" id="userPlace" placeholder="e.g. Kolkata, West Bengal" required>
+        </div>
+
+        <div class="form-group">
+          <label>Report Language</label>
+          <select id="userLang">
+            <option value="English">English</option>
+            <option value="Hindi">Hindi (हिंदी)</option>
+            <option value="Bengali">Bengali (বাংলা)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-generate">🔮 Generate Kundli & Horoscope Report</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- KUNDLI RESULTS & NAVIGATION TABS -->
+  <div class="result-container" id="resultContainer">
+    
+    <!-- ASTRO CORE BADGES -->
+    <div class="astro-badges-grid">
+      <div class="badge-card">
+        <div class="badge-label">Rashi (Moon Sign)</div>
+        <div class="badge-value" id="resRashi">Vrishabha</div>
+      </div>
+      <div class="badge-card">
+        <div class="badge-label">Lagna (Ascendant)</div>
+        <div class="badge-value" id="resLagna">Kark</div>
+      </div>
+      <div class="badge-card">
+        <div class="badge-label">Nakshatra</div>
+        <div class="badge-value" id="resNakshatra">Rohini</div>
+      </div>
+      <div class="badge-card">
+        <div class="badge-label">Gana (Gona)</div>
+        <div class="badge-value" id="resGana">Manushya</div>
+      </div>
+    </div>
+
+    <!-- TAB HEADERS -->
+    <div class="tabs-header">
+      <button class="tab-btn active" onclick="switchTab('tab-chart', this)">📜 Kundli Chart</button>
+      <button class="tab-btn" onclick="switchTab('tab-nav', this)">☸ Navamsa (D9)</button>
+      <button class="tab-btn" onclick="switchTab('tab-lalkitab', this)">📕 Lal Kitab</button>
+      <button class="tab-btn" onclick="switchTab('tab-love', this)">❤️ Love & Affairs</button>
+      <button class="tab-btn" onclick="switchTab('tab-baby', this)">👶 Baby & Family</button>
+      <button class="tab-btn" onclick="switchTab('tab-life', this)">🌟 Life Predictions</button>
+    </div>
+
+    <!-- TAB CONTENT 1: KUNDLI CHART -->
+    <div class="tab-content active" id="tab-chart">
+      <div class="chart-card-grid">
+        <div class="chart-svg-box">
+          <h4 style="margin-bottom:10px;color:var(--night);font-family:'Cinzel',serif;">Lagna Chart (D1)</h4>
+          <svg class="kundli-svg" viewBox="0 0 200 200">
+            <rect x="5" y="5" width="190" height="190" fill="none" stroke="#E85D04" stroke-width="2"/>
+            <line x1="5" y1="5" x2="195" y2="195" stroke="#E85D04" stroke-width="1.5"/>
+            <line x1="195" y1="5" x2="5" y2="195" stroke="#E85D04" stroke-width="1.5"/>
+            <polygon points="100,5 195,100 100,195 5,100" fill="none" stroke="#E85D04" stroke-width="1.5"/>
+            <text x="96" y="45" font-size="10" fill="#241B3A" font-weight="bold">4 (Lagna)</text>
+            <text x="45" y="25" font-size="8" fill="#E85D04">Mo, Ve</text>
+            <text x="135" y="25" font-size="8" fill="#E85D04">Ju</text>
+            <text x="96" y="145" font-size="10" fill="#241B3A" font-weight="bold">10</text>
+            <text x="135" y="165" font-size="8" fill="#E85D04">Sa (R)</text>
+            <text x="45" y="165" font-size="8" fill="#E85D04">Su, Me</text>
+          </svg>
+        </div>
+        <div class="report-card">
+          <h3 id="chartHead">Ascendant & Planetary Positions</h3>
+          <p id="chartDesc">You are born under Cancer Ascendant (Kark Lagna) with Moon positioned in Taurus (Rohini Nakshatra). This endows you with deep emotional intelligence, artistic creative vision, and strong attachment to family prosperity.</p>
+          <ul class="bullet-list" id="chartList">
+            <li>Moon in 11th House provides steady financial gains and trustworthy friendships.</li>
+            <li>Jupiter in 10th House bestows career stability and natural leadership ability.</li>
+            <li>Saturn in 7th House indicates a mature, supportive, and dedicated life partner.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB CONTENT 2: NAVAMSA (D9) -->
+    <div class="tab-content" id="tab-nav">
+      <div class="report-card">
+        <h3 id="navHead">Navamsa Chart (D9) Analysis</h3>
+        <p id="navDesc">Navamsa reveals the strength of your planetary placements in the second half of life after marriage. Your Venus is well-fortified in its own sign, promising marital harmony, aesthetic refinements, and spiritual growth.</p>
+        <ul class="bullet-list" id="navList">
+          <li>Strong 7th Lord in D9 indicates a loving and supportive spouse.</li>
+          <li>Jupiter aspecting 9th house enhances fortune and wisdom post 30 years of age.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- TAB CONTENT 3: LAL KITAB -->
+    <div class="tab-content" id="tab-lalkitab">
+      <div class="report-card">
+        <h3 id="lalHead">Lal Kitab Remedies & Precautions</h3>
+        <p id="lalDesc">According to Lal Kitab calculations, Rahu in the 5th House requires precautionary habits regarding investments, while Jupiter in the 10th house ensures steady social respect.</p>
+        <ul class="bullet-list" id="lalList">
+          <li><strong>Remedy:</strong> Offer water to the Sun daily in a copper vessel.</li>
+          <li><strong>Precaution:</strong> Avoid taking major financial risks on Saturdays.</li>
+          <li><strong>Auspicious Color:</strong> Saffron and Pearl White.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- TAB CONTENT 4: LOVE & AFFAIRS -->
+    <div class="tab-content" id="tab-love">
+      <div class="report-card">
+        <h3 id="loveHead">Love, Compatibility & Marriage Outlook</h3>
+        <p id="loveDesc">Venus positioning in Taurus creates strong romantic magnetism and loyalty. You value long-term commitment over short-term attraction and seek an emotionally grounded partner.</p>
+        <ul class="bullet-list" id="loveList">
+          <li><strong>Love Match:</strong> Best compatible with Earth & Water signs (Taurus, Virgo, Pisces).</li>
+          <li><strong>Marriage Period:</strong> Favorable marriage planetary transits indicate key union timing within 14–18 months.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- TAB CONTENT 5: BABY & FAMILY -->
+    <div class="tab-content" id="tab-baby">
+      <div class="report-card">
+        <h3 id="babyHead">Children (Santan) & Family Growth</h3>
+        <p id="babyDesc">The 5th house lord positioning indicates intelligent, dutiful children who bring pride and success to the family line. Progeny timing and family harmony remain well-supported.</p>
+        <ul class="bullet-list" id="babyList">
+          <li>Promising planetary indicators for child bliss and academic brilliance.</li>
+          <li>Family bonds strengthen significantly through spiritual ceremonies and travels.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- TAB CONTENT 6: LIFE PREDICTIONS -->
+    <div class="tab-content" id="tab-life">
+      <div class="report-card">
+        <h3 id="lifeHead">Comprehensive Life Predictions (Career, Wealth & Health)</h3>
+        <p id="lifeDesc">A detailed forecast of major life areas based on current Mahadasha and planetary transits.</p>
+        <ul class="bullet-list" id="lifeList">
+          <li><strong>Career:</strong> Excel in technology, creative direction, management, or consultancy roles.</li>
+          <li><strong>Wealth:</strong> Multiple revenue sources develop post mid-30s.</li>
+          <li><strong>Health:</strong> Maintain balanced diet & regular yoga routines to avoid stress-induced fatigue.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+  
+</main>
+<!-- FOOTER HTML -->
+<footer>
+  <div class="footer-container">
+    <div class="footer-brand">
+      <a href="index.html" class="logo"><span class="mark">✦</span> Jonmochakra</a>
+      <p>India’s premier Vedic astrology portal delivering authentic horoscopes, certified remedies, live astrologer consultations, and sacred spiritual products.</p>
+      <div class="social-links">
+        <a href="#" class="social-icon" title="Facebook">f</a>
+        <a href="#" class="social-icon" title="YouTube">▶</a>
+        <a href="#" class="social-icon" title="Instagram">📷</a>
+        <a href="#" class="social-icon" title="Twitter">𝕏</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul class="footer-links">
+        <li><a href="interface.html">Interface</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="talknow.html">Talk to Astrologer</a></li>
+        <li><a href="shop.html">Astro Shop</a></li>
+        <li><a href="kundli.html">Free Kundli</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul class="footer-links">
+        <li><a href="kundli.html">Janam Kundli Report</a></li>
+        <li><a href="#">Kundli Matching</a></li>
+        <li><a href="#">Vastu Consultation</a></li>
+        <li><a href="#">Numerology Reading</a></li>
+        <li><a href="#">Daily Horoscope</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Support & Help</h4>
+      <ul class="footer-links">
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Refund Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">🔒 256-bit SSL Secure</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div>© 2026 Jonmochakra Astrology Services Private Limited. All Rights Reserved.</div>
+    <div class="payment-badge">
+      💳 UPI / NetBanking / Cards Accepted
+    </div>
+  </div>
+</footer>
+<script>
+const translations = {
+  English: {
+    rashi: "Vrishabha (Taurus)",
+    lagna: "Kark (Cancer)",
+    nakshatra: "Rohini",
+    gana: "Manushya",
+    chartHead: "Ascendant & Planetary Positions",
+    chartDesc: "You are born under Cancer Ascendant with Moon in Taurus. This gives you deep emotional wisdom, creative ability, and strong family devotion.",
+    chartList: [
+      "Moon in 11th House provides steady financial gains and good friends.",
+      "Jupiter in 10th House bestows career success and respect.",
+      "Saturn in 7th House indicates a mature and supportive life partner."
+    ],
+    navHead: "Navamsa Chart (D9) Analysis",
+    navDesc: "Navamsa reveals post-marriage luck and spiritual growth. Venus is well-fortified, bringing peace and prosperity in relationships.",
+    navList: [
+      "Strong 7th Lord in D9 indicates a loving spouse.",
+      "Jupiter aspecting 9th house enhances fortune post 30 years."
+    ],
+    lalHead: "Lal Kitab Remedies & Precautions",
+    lalDesc: "Lal Kitab remedies offer simple practical actions to remove planetary obstacles.",
+    lalList: [
+      "Remedy: Offer water to the Sun daily in a copper vessel.",
+      "Precaution: Avoid speculative investments on Saturdays.",
+      "Auspicious Color: Saffron and Cream White."
+    ],
+    loveHead: "Love, Compatibility & Marriage Outlook",
+    loveDesc: "Venus placement brings romantic charm, emotional loyalty, and long-term commitment in relationships.",
+    loveList: [
+      "Best compatible signs: Taurus, Virgo, Scorpio, and Pisces.",
+      "Favorable marriage planetary transits active within 14-18 months."
+    ],
+    babyHead: "Children & Family Growth",
+    babyDesc: "The 5th house indicates smart, respectful children and happy family growth.",
+    babyList: [
+      "Strong indicators for brilliant progeny.",
+      "Family prosperity increases through auspicious domestic events."
+    ],
+    lifeHead: "Life Predictions (Career & Health)",
+    lifeDesc: "Comprehensive overview of career growth, financial fortune, and vitality.",
+    lifeList: [
+      "Career: Success in technology, consultancy, creative, or managerial paths.",
+      "Wealth: Steady rise in assets and multiple income streams.",
+      "Health: Practice regular meditation and balanced nutrition."
+    ]
+  },
+  Hindi: {
+    rashi: "वृषभ (Taurus)",
+    lagna: "कर्क (Cancer)",
+    nakshatra: "रोहिणी",
+    gana: "मनुष्य",
+    chartHead: "लग्न और ग्रह स्थिति विश्लेषण",
+    chartDesc: "आपका जन्म कर्क लग्न और वृषभ राशि में हुआ है। यह आपको गहरा भावनात्मक ज्ञान, रचनात्मकता और पारिवारिक प्रेम प्रदान करता है।",
+    chartList: [
+      "11वें भाव में चंद्रमा निरंतर धन लाभ और सच्चे मित्र दिलाता है।",
+      "10वें भाव में गुरु करियर में सफलता और समाज में मान-सम्मान देता है।",
+      "7वें भाव में शनि एक समझदार और समर्पित जीवनसाथी का संकेत देता है।"
+    ],
+    navHead: "नवांश कुंडली (D9) विश्लेषण",
+    navDesc: "नवांश विवाह के बाद के भाग्य और आध्यात्मिक प्रगति को दर्शाता है। शुक्र की स्थिति वैवाहिक जीवन में सुख-शांति लाती है।",
+    navList: [
+      "D9 में मजबूत 7वां स्वामी एक स्नेही जीवनसाथी का संकेत देता है।",
+      "9वें घर पर गुरु की दृष्टि 30 वर्ष की आयु के बाद भाग्य में वृद्धि करती है।"
+    ],
+    lalHead: "लाल किताब के उपाय और सावधानियां",
+    lalDesc: "लाल किताब के सरल उपाय ग्रह बाधाओं को दूर करने में बहुत प्रभावी हैं।",
+    lalList: [
+      "उपाय: प्रतिदिन तांबे के लोटे से सूर्यदेव को जल अर्पित करें।",
+      "सावधानी: शनिवार के दिन जोखिम भरे निवेश से बचें।",
+      "शुभ रंग: केसरिया और सफेद।"
+    ],
+    loveHead: "प्रेम, विवाह और अनुकूलता",
+    loveDesc: "शुक्र का प्रभाव आपको आकर्षक, वफादार और प्रेम संबंधों में गंभीर बनाता है।",
+    loveList: [
+      "सर्वोत्तम अनुकूल राशियाँ: वृषभ, कन्या, वृश्चिक और मीन।",
+      "विवाह के योग अगले 14-18 महीनों में सक्रिय हैं।"
+    ],
+    babyHead: "संतान एवं पारिवारिक सुख",
+    babyDesc: "पंचम भाव का स्वामी बुद्धिमान और संस्कारी संतान का योग बनाता है।",
+    babyList: [
+      "संतान सुख और उनकी शैक्षणिक सफलता के मजबूत संकेत।",
+      "पारिवारिक कार्यक्रमों से सुख-समृद्धि बढ़ेगी।"
+    ],
+    lifeHead: "जीवन भविष्यवाणी (करियर और स्वास्थ्य)",
+    lifeDesc: "करियर, आर्थिक स्थिति और स्वास्थ्य का विस्तृत भविष्यवाणियां।",
+    lifeList: [
+      "करियर: आईटी, प्रबंधन, रचनात्मक क्षेत्र या परामर्श में बड़ी सफलता।",
+      "धन: 30 की उम्र के बाद आय के अनेक स्रोत बनेंगे।",
+      "स्वास्थ्य: योग और संतुलित दिनचर्या अपनाएं।"
+    ]
+  },
+  Bengali: {
+    rashi: "বৃষ (Taurus)",
+    lagna: "কর্কট (Cancer)",
+    nakshatra: "রোহিণী",
+    gana: "মানুষ",
+    chartHead: "লগ্ন ও গ্রহের অবস্থান বিশ্লেষণ",
+    chartDesc: "আপনার জন্ম কর্কট লগ্ন এবং বৃষ রাশিতে হয়েছে। এটি আপনাকে গভীর মানসিক প্রজ্ঞা, সৃজনশীলতা এবং পারিবারিক সমৃদ্ধি প্রদান করে।",
+    chartList: [
+      "১১তম ঘরে চন্দ্র ধারাবাহিক আর্থিক লাভ এবং ভালো বন্ধু এনে দেয়।",
+      "১০ম ঘরে বৃহস্পতি কর্মজীবনে সাফল্য ও সম্মান প্রদান করে।",
+      "৭ম ঘরে শনি একজন পরিপক্ক এবং সহানুভূতিশীল জীবনসঙ্গীর নির্দেশক।"
+    ],
+    navHead: "নবাংশ ছক (D9) বিশ্লেষণ",
+    navDesc: "নবাংশ বিবাহের পর ভাগ্য ও আধ্যাত্মিক উন্নতি প্রকাশ করে। শুক্রের ভালো অবস্থান সম্পর্কের মধ্যে শান্তি আনে।",
+    navList: [
+      "D9-এ শক্তিশালী ৭ম পতি সুখী দাম্পত্য নির্দেশ করে।",
+      "৯ম ঘরে বৃহস্পতির দৃষ্টি ৩০ বছর বয়সের পর ভাগ্য বৃদ্ধি করে।"
+    ],
+    lalHead: "লাল কিতাব প্রতিকার ও সতর্কতা",
+    lalDesc: "লাল কিতাবের প্রতিকার গ্রহের বাধা দূর করতে অত্যন্ত কার্যকরী।",
+    lalList: [
+      "প্রতিকার: তামার পাত্রে প্রতিদিন সূর্যদেবকে জল অর্পণ করুন।",
+      "সতর্কতা: শনিবারে ঝুঁকিপূর্ণ বিনিয়োগ এড়িয়ে চলুন।",
+      "শুভ রঙ: জাফরান এবং সাদা।"
+    ],
+    loveHead: "প্রেম, বিবাহ ও সামঞ্জস্য",
+    loveDesc: "শুক্রের অবস্থান আপনাকে আকর্ষণীয়, বিশ্বস্ত এবং সম্পর্কের প্রতি দায়বদ্ধ করে তোলে।",
+    loveList: [
+      "সেরা সামঞ্জস্যপূর্ণ রাশি: বৃষ, কন্যা, বৃশ্চিক এবং মীন।",
+      "শুভ বিবাহের সময় আগামী ১৪-১৮ মাসের মধ্যে সক্রিয়।"
+    ],
+    babyHead: "সন্তান ও পারিবারিক উন্নতি",
+    babyDesc: "৫ম ঘর বুদ্ধিমান এবং গুণী সন্তানের নির্দেশক।",
+    babyList: [
+      "সন্তানের সাফল্য ও আনন্দের শুভ সঙ্কেত।",
+      "পারিবারিক অনুষ্ঠান ও ভ্রমণের মাধ্যমে আত্মিক বন্ধন দৃঢ় হবে।"
+    ],
+    lifeHead: "জীবন ভবিষ্যৎবাণী (ক্যারিয়ার ও স্বাস্থ্য)",
+    lifeDesc: "ক্যারিয়ার, আর্থিক ভাগ্য এবং স্বাস্থ্যের সামগ্রিক পূর্বাভাস।",
+    lifeList: [
+      "ক্যারিয়ার: প্রযুক্তি, ব্যবস্থাপনা বা পরামর্শ ক্ষেত্রে দুর্দান্ত সাফল্য।",
+      "সম্পদ: ৩০ বছরের পর একাধিক আয়ের উৎস তৈরি হবে।",
+      "স্বাস্থ্য: নিয়মিত যোগব্যায়াম ও সুষম খাদ্য গ্রহণ করুন।"
+    ]
+  }
+};
+
+function generateKundli(event) {
+  event.preventDefault();
+  
+  const lang = document.getElementById('userLang').value;
+  const data = translations[lang] || translations['English'];
+
+  document.getElementById('resRashi').innerText = data.rashi;
+  document.getElementById('resLagna').innerText = data.lagna;
+  document.getElementById('resNakshatra').innerText = data.nakshatra;
+  document.getElementById('resGana').innerText = data.gana;
+
+  updateTabContent('chart', data.chartHead, data.chartDesc, data.chartList);
+  updateTabContent('nav', data.navHead, data.navDesc, data.navList);
+  updateTabContent('lal', data.lalHead, data.lalDesc, data.lalList);
+  updateTabContent('love', data.loveHead, data.loveDesc, data.loveList);
+  updateTabContent('baby', data.babyHead, data.babyDesc, data.babyList);
+  updateTabContent('life', data.lifeHead, data.lifeDesc, data.lifeList);
+
+  const resContainer = document.getElementById('resultContainer');
+  resContainer.classList.add('active');
+  resContainer.scrollIntoView({ behavior: 'smooth' });
+}
+
+function updateTabContent(key, head, desc, list) {
+  document.getElementById(`${key}Head`).innerText = head;
+  document.getElementById(`${key}Desc`).innerText = desc;
+  
+  const ul = document.getElementById(`${key}List`);
+  ul.innerHTML = '';
+  list.forEach(item => {
+    const li = document.createElement('li');
+    li.innerHTML = item;
+    ul.appendChild(li);
+  });
+}
+
+function switchTab(tabId, element) {
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+  element.classList.add('active');
+  document.getElementById(tabId).classList.add('active');
+}
+</script>
+
+</body>
+</html>

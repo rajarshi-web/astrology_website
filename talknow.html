@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Talk to Astrologers — Jonmochakra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --saffron:#FF7A1A;
+  --saffron-deep:#E85D04;
+  --saffron-light:#FFB27A;
+  --night:#241B3A;
+  --night-2:#332352;
+  --gold:#D4AF37;
+  --cream:#FFF6EC;
+  --cream-2:#FFEEDD;
+  --ink:#2B1B2E;
+  --ink-soft:#6B5A6E;
+  --white:#FFFFFF;
+  --green:#2E7D32;
+  --green-bg:#E8F5E9;
+  --red:#D32F2F;
+  --red-bg:#FFEBEE;
+  --yellow:#F57F17;
+  --yellow-bg:#FFFDE7;
+  --radius:16px;
+  --shadow:0 8px 24px rgba(43,27,46,0.08);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  
+}
+a{text-decoration:none;color:inherit;}
+
+/* ---------- HEADER & NAVBAR ---------- */
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,246,236,0.95);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(43,27,46,0.08);
+}
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 24px;max-width:1240px;margin:0 auto;gap:16px;
+}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Cinzel',serif;font-weight:700;font-size:20px;color:var(--night);}
+.logo .mark{
+  width:32px;height:32px;border-radius:50%;
+  background:conic-gradient(from 0deg,var(--saffron),var(--gold),var(--saffron-deep),var(--saffron));
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;
+}
+.user-wallet{
+  display:flex;align-items:center;gap:10px;
+  background:var(--white);padding:6px 14px;border-radius:999px;
+  border:1.5px solid rgba(43,27,46,0.12);box-shadow:0 2px 8px rgba(0,0,0,0.04);
+}
+.wallet-bal{font-size:13.5px;font-weight:600;color:var(--night);}
+.wallet-bal strong{color:var(--green);}
+.btn-recharge{
+  background:var(--saffron-deep);color:#fff;border:none;
+  padding:6px 14px;border-radius:999px;font-size:12px;font-weight:600;
+  cursor:pointer;transition:background .2s;
+}
+.btn-recharge:hover{background:var(--saffron);}
+
+/* ---------- HERO / FILTER BANNER ---------- */
+.page-banner{
+  background:linear-gradient(135deg, var(--night), var(--night-2));
+  color:#fff;padding:32px 24px;text-align:center;position:relative;
+}
+.page-banner h1{font-family:'Cinzel',serif;font-size:28px;margin-bottom:6px;font-weight:600;}
+.page-banner p{font-size:14px;color:rgba(255,255,255,0.75);max-width:600px;margin:0 auto 20px;}
+
+.search-filter-bar{
+  max-width:800px;margin:0 auto;display:flex;gap:12px;flex-wrap:wrap;
+}
+.search-box{
+  flex:1;min-width:240px;position:relative;
+}
+.search-box input{
+  width:100%;padding:12px 18px 12px 42px;border-radius:999px;
+  border:none;outline:none;font-size:14px;background:#fff;
+  color:var(--ink);box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+.search-box::before{
+  content:'🔍';position:absolute;left:16px;top:50%;transform:translateY(-50%);
+  font-size:14px;opacity:0.6;
+}
+.sort-select{
+  padding:12px 18px;border-radius:999px;border:none;
+  background:#fff;font-size:13.5px;font-weight:500;color:var(--ink);
+  cursor:pointer;outline:none;box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* ---------- CATEGORY CHIPS ---------- */
+.chips-container{
+  max-width:1240px;margin:20px auto 0;padding:0 24px;
+  display:flex;gap:10px;overflow-x:auto;padding-bottom:10px;
+  scrollbar-width:none;
+}
+.chips-container::-webkit-scrollbar{display:none;}
+.chip{
+  white-space:nowrap;padding:8px 18px;border-radius:999px;
+  background:var(--white);border:1.5px solid rgba(43,27,46,0.1);
+  font-size:13px;font-weight:500;color:var(--ink-soft);cursor:pointer;
+  transition:all .2s ease;user-select:none;
+}
+.chip.active, .chip:hover{
+  background:var(--saffron-deep);color:#fff;border-color:transparent;
+  box-shadow:0 4px 12px rgba(232,93,4,0.25);
+}
+
+/* ---------- ASTROLOGER LISTINGS GRID ---------- */
+.listing-section{max-width:1240px;margin:24px auto;padding:0 24px;}
+.astro-grid{
+  display:grid;grid-template-columns:repeat(auto-fill, minmax(360px, 1fr));gap:20px;
+}
+@media(max-width:420px){.astro-grid{grid-template-columns:1fr;}}
+
+.astro-card-link{
+  display:block;
+  color:inherit;
+  text-decoration:none;
+}
+
+.astro-card{
+  background:var(--white);border-radius:var(--radius);
+  padding:20px;box-shadow:var(--shadow);border:1px solid rgba(43,27,46,0.06);
+  display:flex;flex-direction:column;justify-content:space-between;
+  transition:transform .2s ease, box-shadow .2s ease;
+  position:relative;
+  height:100%;
+}
+.astro-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(43,27,46,0.12);}
+
+.astro-top{display:flex;gap:16px;margin-bottom:14px;}
+.avatar-wrap{position:relative;width:72px;height:72px;flex-shrink:0;}
+.avatar-img{
+  width:100%;height:100%;border-radius:50%;object-fit:cover;
+  border:2.5px solid var(--saffron-light);
+}
+.status-badge{
+  position:absolute;bottom:2px;right:2px;
+  padding:2px 8px;border-radius:999px;font-size:9.5px;font-weight:700;
+  text-transform:uppercase;color:#fff;border:1.5px solid #fff;
+}
+.status-online{background:var(--green);}
+.status-busy{background:var(--yellow);color:var(--ink);}
+.status-offline{background:#888;}
+
+.astro-details{flex:1;}
+.astro-name{font-size:16px;font-weight:700;color:var(--night);display:flex;align-items:center;gap:6px;}
+.verified-icon{color:#1DA1F2;font-size:13px;}
+.astro-rating{font-size:12.5px;color:var(--ink-soft);margin:3px 0;}
+.astro-rating span{color:#FFB300;font-weight:600;}
+.astro-tags{font-size:12px;color:var(--ink-soft);line-height:1.4;margin-top:4px;}
+.astro-meta{
+  display:flex;gap:12px;font-size:11.5px;color:var(--ink-soft);margin-top:6px;font-weight:500;
+}
+.astro-meta div{background:var(--cream);padding:3px 8px;border-radius:6px;}
+
+.astro-bottom{
+  border-top:1px dashed rgba(43,27,46,0.1);padding-top:14px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.rate-box{display:flex;flex-direction:column;}
+.rate-label{font-size:10.5px;text-transform:uppercase;color:var(--ink-soft);font-weight:600;}
+.rate-val{font-size:16px;font-weight:700;color:var(--saffron-deep);}
+.rate-val span{font-size:11px;color:var(--ink-soft);text-decoration:line-through;font-weight:400;margin-left:4px;}
+
+.action-buttons{display:flex;gap:8px;}
+.btn-action{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:8px 14px;border-radius:999px;font-size:12px;font-weight:600;
+  cursor:pointer;border:1.5px solid;transition:all .2s;
+}
+.btn-chat{
+  background:var(--green-bg);color:var(--green);border-color:rgba(46,125,50,0.3);
+}
+.btn-chat:hover{background:var(--green);color:#fff;}
+.btn-call{
+  background:linear-gradient(135deg,var(--saffron),var(--saffron-deep));
+  color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(232,93,4,0.25);
+}
+.btn-call:hover{transform:scale(1.03);}
+.btn-video{
+  background:var(--night);color:var(--gold);border-color:var(--gold);
+}
+.btn-video:hover{background:var(--night-2);}
+
+/* ---------- CALL / CONSULTATION MODAL ---------- */
+.call-modal-overlay{
+  position:fixed;inset:0;background:rgba(20,14,32,0.85);backdrop-filter:blur(8px);
+  z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;
+}
+.call-modal-overlay.active{display:flex;}
+.call-card{
+  background:var(--night-2);color:#fff;border-radius:24px;
+  width:100%;max-width:400px;padding:32px 24px;text-align:center;
+  box-shadow:0 20px 50px rgba(0,0,0,0.5);border:1px solid rgba(212,175,55,0.2);
+  position:relative;
+}
+.call-avatar{
+  width:90px;height:90px;border-radius:50%;margin:0 auto 16px;
+  border:3px solid var(--gold);object-fit:cover;
+}
+.call-status-text{font-size:12px;color:var(--saffron-light);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;}
+.call-astro-name{font-family:'Cinzel',serif;font-size:22px;color:#fff;margin-bottom:6px;}
+.call-rate-info{font-size:13px;color:rgba(255,255,255,0.7);margin-bottom:24px;}
+.call-timer{
+  font-size:32px;font-weight:700;font-family:monospace;color:var(--gold);
+  background:rgba(0,0,0,0.3);padding:10px 20px;border-radius:12px;
+  display:inline-block;margin-bottom:24px;letter-spacing:2px;
+}
+.call-controls{display:flex;justify-content:center;gap:16px;}
+.btn-control{
+  width:50px;height:50px;border-radius:50%;border:none;
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+  cursor:pointer;transition:transform .2s;
+}
+.btn-control:hover{transform:scale(1.1);}
+.btn-mute{background:rgba(255,255,255,0.15);color:#fff;}
+.btn-end{background:var(--red);color:#fff;}
+footer {
+  background: var(--night);
+  color: var(--cream);
+  padding: 60px 24px 24px;
+  border-top: 2px solid var(--gold);
+  font-family: 'Poppins', sans-serif;
+}
+
+.footer-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-brand .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--gold);
+  text-decoration: none;
+  margin-bottom: 14px;
+}
+
+.footer-brand .logo .mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #FF7A1A, var(--gold), var(--saffron-deep), #FF7A1A);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 14px;
+}
+
+.footer-brand p {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.6;
+  max-width: 320px;
+  margin-bottom: 20px;
+}
+
+.social-links {
+  display: flex;
+  gap: 12px;
+}
+
+.social-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  font-size: 14px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border: 1px solid rgba(212, 175, 85, 0.2);
+}
+
+.social-icon:hover {
+  background: var(--saffron-deep);
+  color: #fff;
+  border-color: transparent;
+}
+
+.footer-col h4 {
+  font-family: 'Cinzel', serif;
+  font-size: 16px;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-links a {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: var(--saffron-light);
+}
+
+.footer-bottom {
+  max-width: 1240px;
+  margin: 24px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.payment-badge {
+  display: flex;
+  gap: 8px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+/* RESPONSIVE LAYOUT */
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo"><span class="mark">✦</span> Jonmochakra</a>
+    <div class="user-wallet">
+      <div class="wallet-bal">Wallet: <strong id="walletBal">₹250</strong></div>
+      <button class="btn-recharge" onclick="rechargeWallet()">+ Recharge</button>
+    </div>
+  </div>
+</header>
+
+<section class="page-banner">
+  <h1>Talk to India's Trusted Astrologers</h1>
+  <p>Get instant guidance regarding career, marriage, health, and life decisions via Live Call or Video Consult.</p>
+  
+  <div class="search-filter-bar">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search by name, expertise, or language..." oninput="filterAstrologers()">
+    </div>
+    <select class="sort-select" id="sortSelect" onchange="sortAstrologers()">
+      <option value="popular">Popularity</option>
+      <option value="price-asc">Price: Low to High</option>
+      <option value="price-desc">Price: High to Low</option>
+      <option value="exp-desc">Experience: High to Low</option>
+      <option value="rating">Highest Rated</option>
+    </select>
+  </div>
+</section>
+
+<!-- CATEGORY FILTER CHIPS -->
+<div class="chips-container" id="chipsContainer">
+  <div class="chip active" onclick="selectCategory('All', this)">All Experts</div>
+  <div class="chip" onclick="selectCategory('Vedic', this)">🔮 Vedic Astrology</div>
+  <div class="chip" onclick="selectCategory('Tarot', this)">🃏 Tarot Reading</div>
+  <div class="chip" onclick="selectCategory('Vastu', this)">🏛️ Vastu Shastra</div>
+  <div class="chip" onclick="selectCategory('Numerology', this)">🔢 Numerology</div>
+  <div class="chip" onclick="selectCategory('KP Astrology', this)">✨ KP Astrology</div>
+  <div class="chip" onclick="selectCategory('Palmistry', this)">✋ Palmistry</div>
+</div>
+
+<!-- ASTROLOGERS LISTING GRID -->
+<section class="listing-section">
+  <div class="astro-grid" id="astroGrid">
+    <!-- Astrologer cards wrapped in <a> tags render here dynamically -->
+  </div>
+</section>
+
+<!-- CALL MODAL -->
+<div class="call-modal-overlay" id="callModal">
+  <div class="call-card">
+    <img id="callAstroImg" class="call-avatar" src="" alt="Astrologer Avatar">
+    <div class="call-status-text" id="callStatusText">Connecting...</div>
+    <div class="call-astro-name" id="callAstroName">Pandit Name</div>
+    <div class="call-rate-info" id="callRateInfo">Billing at ₹20/min</div>
+    
+    <div class="call-timer" id="callTimer">00:00</div>
+    
+    <div class="call-controls">
+      <button class="btn-control btn-mute" title="Mute" onclick="toggleMute(this)">🎙️</button>
+      <button class="btn-control btn-end" title="End Call" onclick="endCall()">📞</button>
+    </div>
+  </div>
+</div>
+<!-- FOOTER HTML -->
+<footer>
+  <div class="footer-container">
+    <div class="footer-brand">
+      <a href="index.html" class="logo"><span class="mark">✦</span> Jonmochakra</a>
+      <p>India’s premier Vedic astrology portal delivering authentic horoscopes, certified remedies, live astrologer consultations, and sacred spiritual products.</p>
+      <div class="social-links">
+        <a href="#" class="social-icon" title="Facebook">f</a>
+        <a href="#" class="social-icon" title="YouTube">▶</a>
+        <a href="#" class="social-icon" title="Instagram">📷</a>
+        <a href="#" class="social-icon" title="Twitter">𝕏</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul class="footer-links">
+        <li><a href="interface.html">Interface</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="talknow.html">Talk to Astrologer</a></li>
+        <li><a href="shop.html">Astro Shop</a></li>
+        <li><a href="kundli.html">Free Kundli</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul class="footer-links">
+        <li><a href="kundli.html">Janam Kundli Report</a></li>
+        <li><a href="#">Kundli Matching</a></li>
+        <li><a href="#">Vastu Consultation</a></li>
+        <li><a href="#">Numerology Reading</a></li>
+        <li><a href="#">Daily Horoscope</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Support & Help</h4>
+      <ul class="footer-links">
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Refund Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">🔒 256-bit SSL Secure</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div>© 2026 Jonmochakra Astrology Services Private Limited. All Rights Reserved.</div>
+    <div class="payment-badge">
+      💳 UPI / NetBanking / Cards Accepted
+    </div>
+  </div>
+</footer>
+<script>
+// Mock Data for Astrologers
+const astrologers = [
+  {
+    id: 1,
+    name: "Pandit R. Sharma",
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80",
+    speciality: ["Vedic", "Vastu", "Numerology"],
+    languages: "Hindi, English",
+    exp: 14,
+    rating: 4.9,
+    orders: 4820,
+    chatRate: 15,
+    callRate: 20,
+    videoRate: 35,
+    status: "online"
+  },
+  {
+    id: 2,
+    name: "Acharya Ananya Das",
+    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80",
+    speciality: ["Tarot", "Vedic", "Palmistry"],
+    languages: "Bengali, Hindi, English",
+    exp: 9,
+    rating: 4.8,
+    orders: 3210,
+    chatRate: 12,
+    callRate: 18,
+    videoRate: 30,
+    status: "online"
+  },
+  {
+    id: 3,
+    name: "Dr. K. V. Shastri",
+    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80",
+    speciality: ["KP Astrology", "Vedic"],
+    languages: "English, Hindi, Tamil",
+    exp: 22,
+    rating: 4.95,
+    orders: 8940,
+    chatRate: 25,
+    callRate: 35,
+    videoRate: 50,
+    status: "busy"
+  },
+  {
+    id: 4,
+    name: "Tarot Riya Sen",
+    avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&auto=format&fit=crop&q=80",
+    speciality: ["Tarot", "Numerology"],
+    languages: "English, Bengali",
+    exp: 6,
+    rating: 4.7,
+    orders: 1980,
+    chatRate: 10,
+    callRate: 15,
+    videoRate: 25,
+    status: "online"
+  },
+  {
+    id: 5,
+    name: "Guruji Devendra Kumar",
+    avatar: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=200&auto=format&fit=crop&q=80",
+    speciality: ["Vastu", "Palmistry", "Vedic"],
+    languages: "Hindi, Gujrati",
+    exp: 18,
+    rating: 4.85,
+    orders: 5600,
+    chatRate: 20,
+    callRate: 28,
+    videoRate: 40,
+    status: "online"
+  },
+  {
+    id: 6,
+    name: "Astro Smriti Roy",
+    avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&auto=format&fit=crop&q=80",
+    speciality: ["KP Astrology", "Tarot"],
+    languages: "Bengali, English",
+    exp: 11,
+    rating: 4.88,
+    orders: 2740,
+    chatRate: 18,
+    callRate: 22,
+    videoRate: 38,
+    status: "busy"
+  }
+];
+
+let selectedCategory = "All";
+let userWallet = 250;
+let callTimerInterval = null;
+let callSeconds = 0;
+let currentCallRate = 0;
+
+// Render Astrologer Cards wrapped in <a> tags
+function renderAstrologers(list) {
+  const grid = document.getElementById("astroGrid");
+  grid.innerHTML = "";
+
+  if(list.length === 0) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--ink-soft);">No astrologers found matching your criteria.</div>`;
+    return;
+  }
+
+  list.forEach(astro => {
+    const cardAnchor = document.createElement("a");
+    cardAnchor.className = "astro-card-link";
+    cardAnchor.href = `astrologer-profile.html?id=${astro.id}`;
+
+    const statusClass = astro.status === "online" ? "status-online" : (astro.status === "busy" ? "status-busy" : "status-offline");
+    const statusText = astro.status === "online" ? "Online" : (astro.status === "busy" ? "Busy" : "Offline");
+
+    cardAnchor.innerHTML = `
+      <div class="astro-card">
+        <div>
+          <div class="astro-top">
+            <div class="avatar-wrap">
+              <img class="avatar-img" src="${astro.avatar}" alt="${astro.name}">
+              <span class="status-badge ${statusClass}">${statusText}</span>
+            </div>
+            <div class="astro-details">
+              <div class="astro-name">${astro.name} <span class="verified-icon">✔</span></div>
+              <div class="astro-rating"><span>★ ${astro.rating}</span> (${astro.orders} consults)</div>
+              <div class="astro-tags">${astro.speciality.join(", ")}</div>
+              <div class="astro-meta">
+                <div>🗣️ ${astro.languages}</div>
+                <div>🎓 ${astro.exp} yrs exp</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="astro-bottom">
+          <div class="rate-box">
+            <span class="rate-label">Call Rate</span>
+            <span class="rate-val">₹${astro.callRate}<span>/min</span></span>
+          </div>
+          <div class="action-buttons">
+            <button class="btn-action btn-chat" onclick="event.preventDefault(); event.stopPropagation(); initiateConsultation('${astro.name}', 'Chat', ${astro.chatRate}, '${astro.avatar}')">💬 ₹${astro.chatRate}</button>
+            <button class="btn-action btn-call" onclick="event.preventDefault(); event.stopPropagation(); initiateConsultation('${astro.name}', 'Call', ${astro.callRate}, '${astro.avatar}')">📞 ₹${astro.callRate}</button>
+            <button class="btn-action btn-video" onclick="event.preventDefault(); event.stopPropagation(); initiateConsultation('${astro.name}', 'Video Call', ${astro.videoRate}, '${astro.avatar}')">🎥 ₹${astro.videoRate}</button>
+          </div>
+        </div>
+      </div>
+    `;
+    grid.appendChild(cardAnchor);
+  });
+}
+
+// Category Selection Filter
+function selectCategory(cat, element) {
+  selectedCategory = cat;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  element.classList.add('active');
+  filterAstrologers();
+}
+
+// Search & Filter Handler
+function filterAstrologers() {
+  const query = document.getElementById("searchInput").value.toLowerCase();
+  
+  let filtered = astrologers.filter(astro => {
+    const matchesCat = selectedCategory === "All" || astro.speciality.includes(selectedCategory);
+    const matchesQuery = astro.name.toLowerCase().includes(query) ||
+                         astro.speciality.some(s => s.toLowerCase().includes(query)) ||
+                         astro.languages.toLowerCase().includes(query);
+    return matchesCat && matchesQuery;
+  });
+
+  sortAndRender(filtered);
+}
+
+// Sort Handler
+function sortAstrologers() {
+  filterAstrologers();
+}
+
+function sortAndRender(list) {
+  const sortBy = document.getElementById("sortSelect").value;
+  
+  let sorted = [...list];
+  if(sortBy === "price-asc") sorted.sort((a,b) => a.callRate - b.callRate);
+  else if(sortBy === "price-desc") sorted.sort((a,b) => b.callRate - a.callRate);
+  else if(sortBy === "exp-desc") sorted.sort((a,b) => b.exp - a.exp);
+  else if(sortBy === "rating") sorted.sort((a,b) => b.rating - a.rating);
+  else sorted.sort((a,b) => b.orders - a.orders); // Default: Popularity
+
+  renderAstrologers(sorted);
+}
+
+// Wallet Recharge Simulation
+function rechargeWallet() {
+  userWallet += 200;
+  document.getElementById("walletBal").innerText = "₹" + userWallet;
+  alert("Added ₹200 to your wallet!");
+}
+
+// Start Call / Consultation Simulation
+function initiateConsultation(name, type, rate, avatar) {
+  if (userWallet < rate) {
+    alert(`Insufficient balance! Minimum wallet balance required for 1 min call is ₹${rate}. Please recharge.`);
+    return;
+  }
+
+  currentCallRate = rate;
+  document.getElementById("callAstroImg").src = avatar;
+  document.getElementById("callAstroName").innerText = name;
+  document.getElementById("callRateInfo").innerText = `${type} Session · Billing at ₹${rate}/min`;
+  document.getElementById("callStatusText").innerText = "Connecting live...";
+  document.getElementById("callModal").classList.add("active");
+
+  callSeconds = 0;
+  document.getElementById("callTimer").innerText = "00:00";
+
+  setTimeout(() => {
+    document.getElementById("callStatusText").innerText = "Connected • In Session";
+    startTimer();
+  }, 2000);
+}
+
+function startTimer() {
+  clearInterval(callTimerInterval);
+  callTimerInterval = setInterval(() => {
+    callSeconds++;
+    const mins = Math.floor(callSeconds / 60);
+    const secs = callSeconds % 60;
+    document.getElementById("callTimer").innerText = 
+      `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+
+    // Deduct wallet per minute start
+    if (callSeconds > 0 && callSeconds % 60 === 0) {
+      userWallet -= currentCallRate;
+      document.getElementById("walletBal").innerText = "₹" + userWallet;
+      
+      if (userWallet < currentCallRate) {
+        alert("Wallet balance exhausted. Ending session.");
+        endCall();
+      }
+    }
+  }, 1000);
+}
+
+function toggleMute(btn) {
+  btn.style.opacity = btn.style.opacity === "0.5" ? "1" : "0.5";
+}
+
+function endCall() {
+  clearInterval(callTimerInterval);
+  document.getElementById("callModal").classList.remove("active");
+  const totalMins = Math.ceil(callSeconds / 60) || 1;
+  const cost = totalMins * currentCallRate;
+  
+  if (callSeconds > 2) {
+    userWallet = Math.max(0, userWallet - cost);
+    document.getElementById("walletBal").innerText = "₹" + userWallet;
+    alert(`Call Ended.\nDuration: ${totalMins} min(s)\nTotal Cost: ₹${cost}`);
+  }
+}
+
+// Initial Load
+renderAstrologers(astrologers);
+</script>
+</body>
+</html>

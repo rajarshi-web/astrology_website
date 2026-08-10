@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping Cart & Checkout — Jonmochakra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --saffron:#FF7A1A;
+  --saffron-deep:#E85D04;
+  --saffron-light:#FFB27A;
+  --night:#241B3A;
+  --night-2:#332352;
+  --gold:#D4AF37;
+  --cream:#FFF6EC;
+  --cream-2:#FFEEDD;
+  --ink:#2B1B2E;
+  --ink-soft:#6B5A6E;
+  --white:#FFFFFF;
+  --green:#2E7D32;
+  --green-bg:#E8F5E9;
+  --radius:16px;
+  --shadow:0 8px 24px rgba(43,27,46,0.08);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  padding-bottom:80px;
+}
+a{text-decoration:none;color:inherit;}
+
+/* ---------- NAVBAR (MATCHES SHOP.HTML) ---------- */
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,246,236,0.95);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(43,27,46,0.08);
+}
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 24px;max-width:1240px;margin:0 auto;gap:16px;
+}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Cinzel',serif;font-weight:700;font-size:20px;color:var(--night);}
+.logo .mark{
+  width:32px;height:32px;border-radius:50%;
+  background:conic-gradient(from 0deg,var(--saffron),var(--gold),var(--saffron-deep),var(--saffron));
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;
+}
+.nav-links{display:flex;gap:24px;font-size:14px;font-weight:500;color:var(--ink-soft);}
+.nav-links a:hover, .nav-links a.active{color:var(--saffron-deep);}
+
+.cart-icon-btn{
+  position:relative;background:var(--white);padding:8px 16px;border-radius:999px;
+  border:1.5px solid rgba(43,27,46,0.12);font-size:13.5px;font-weight:600;
+  color:var(--night);display:flex;align-items:center;gap:6px;cursor:pointer;
+  transition:all .2s ease;
+}
+.cart-icon-btn:hover, .cart-icon-btn.active{
+  border-color:var(--saffron-deep);
+  color:var(--saffron-deep);
+}
+.cart-badge{
+  background:var(--saffron-deep);color:#fff;font-size:11px;font-weight:700;
+  padding:2px 7px;border-radius:999px;
+}
+
+/* ---------- PAGE TITLE BANNER ---------- */
+.cart-header-banner{
+  max-width:1240px;margin:24px auto 0;padding:0 24px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.cart-title{font-family:'Cinzel',serif;font-size:26px;color:var(--night);}
+.back-to-shop{font-size:13.5px;font-weight:600;color:var(--saffron-deep);display:flex;align-items:center;gap:6px;}
+
+/* ---------- MAIN LAYOUT GRID ---------- */
+.cart-container{
+  max-width:1240px;margin:20px auto;padding:0 24px;
+  display:grid;grid-template-columns:1fr 380px;gap:32px;
+}
+@media(max-width:960px){.cart-container{grid-template-columns:1fr;}}
+
+/* ---------- LEFT: CART ITEMS LIST ---------- */
+.cart-items-wrapper{display:flex;flex-direction:column;gap:16px;}
+
+.cart-card{
+  background:var(--white);border-radius:var(--radius);
+  padding:20px;box-shadow:var(--shadow);border:1px solid rgba(43,27,46,0.06);
+  display:grid;grid-template-columns:100px 1fr auto;gap:20px;align-items:center;
+  position:relative;
+}
+@media(max-width:600px){.cart-card{grid-template-columns:80px 1fr;}}
+
+.cart-item-img{
+  width:100px;height:100px;border-radius:12px;object-fit:cover;
+  background:var(--cream-2);
+}
+@media(max-width:600px){.cart-item-img{width:80px;height:80px;}}
+
+.item-details{display:flex;flex-direction:column;gap:4px;}
+.item-category{font-size:11px;font-weight:700;color:var(--saffron-deep);text-transform:uppercase;}
+.item-name{font-size:16px;font-weight:700;color:var(--night);line-height:1.3;}
+.item-meta{font-size:12.5px;color:var(--ink-soft);}
+
+.item-price-row{display:flex;align-items:center;gap:10px;margin-top:6px;}
+.price-current{font-size:17px;font-weight:700;color:var(--night);}
+.price-mrp{font-size:12px;color:var(--ink-soft);text-decoration:line-through;}
+.discount-tag{font-size:11px;font-weight:700;color:var(--green);}
+
+.item-controls{
+  display:flex;flex-direction:column;align-items:flex-end;gap:12px;
+}
+@media(max-width:600px){.item-controls{grid-column:1 / -1;flex-direction:row;justify-content:space-between;align-items:center;}}
+
+.qty-picker{
+  display:flex;align-items:center;background:var(--cream);
+  border:1px solid rgba(43,27,46,0.12);border-radius:999px;overflow:hidden;
+}
+.qty-btn{
+  width:30px;height:30px;border:none;background:transparent;
+  font-size:14px;font-weight:700;cursor:pointer;color:var(--night);
+}
+.qty-btn:hover{background:var(--cream-2);}
+.qty-val{width:30px;text-align:center;font-size:13px;font-weight:600;}
+
+.btn-remove{
+  background:none;border:none;color:#D32F2F;font-size:12px;
+  font-weight:600;cursor:pointer;display:flex;align-items:center;gap:4px;
+}
+.btn-remove:hover{text-decoration:underline;}
+
+/* ENERGIZATION ADDON BOX */
+.addon-box{
+  background:var(--white);border-radius:var(--radius);padding:18px 20px;
+  box-shadow:var(--shadow);border:1.5px dashed var(--saffron-light);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.addon-info{display:flex;align-items:center;gap:12px;}
+.addon-icon{font-size:24px;}
+.addon-title{font-size:13.5px;font-weight:700;color:var(--night);}
+.addon-sub{font-size:12px;color:var(--ink-soft);}
+.addon-price{font-size:13.5px;font-weight:700;color:var(--saffron-deep);}
+
+/* ---------- RIGHT: ORDER SUMMARY & CHECKOUT ---------- */
+.summary-wrapper{display:flex;flex-direction:column;gap:20px;}
+
+.summary-card{
+  background:var(--white);border-radius:var(--radius);padding:24px;
+  box-shadow:var(--shadow);border:1px solid rgba(43,27,46,0.06);
+}
+.summary-title{
+  font-family:'Cinzel',serif;font-size:18px;color:var(--night);
+  padding-bottom:12px;border-bottom:1px solid rgba(43,27,46,0.08);margin-bottom:16px;
+}
+
+/* COUPON INPUT */
+.coupon-box{
+  display:flex;gap:8px;margin-bottom:20px;
+}
+.coupon-input{
+  flex:1;padding:10px 14px;border-radius:999px;border:1px solid rgba(43,27,46,0.15);
+  font-size:13px;outline:none;text-transform:uppercase;
+}
+.btn-apply-coupon{
+  background:var(--night);color:var(--gold);border:none;padding:10px 18px;
+  border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;
+}
+
+/* PRICE BREAKDOWN TABLE */
+.price-breakdown{display:flex;flex-direction:column;gap:12px;font-size:13.5px;margin-bottom:20px;}
+.breakdown-row{display:flex;justify-content:space-between;color:var(--ink-soft);}
+.breakdown-row.discount{color:var(--green);}
+.breakdown-row.total{
+  font-size:17px;font-weight:700;color:var(--night);
+  border-top:1.5px dashed rgba(43,27,46,0.12);padding-top:12px;margin-top:4px;
+}
+
+.delivery-estimate-badge{
+  background:var(--green-bg);color:var(--green);font-size:12px;font-weight:600;
+  padding:10px 14px;border-radius:10px;text-align:center;margin-bottom:20px;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+
+.btn-checkout{
+  width:100%;background:linear-gradient(135deg,var(--saffron),var(--saffron-deep));
+  color:#fff;border:none;padding:14px;border-radius:999px;font-size:15px;
+  font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(232,93,4,0.3);
+  transition:transform .2s;display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-checkout:hover{transform:translateY(-2px);}
+
+.trust-badges{
+  display:flex;justify-content:space-around;font-size:11px;color:var(--ink-soft);
+  margin-top:16px;text-align:center;
+}
+
+/* CHECKOUT PAYMENT MODAL */
+.modal-overlay{
+  position:fixed;top:0;left:0;right:0;bottom:0;
+  background:rgba(36,27,58,0.7);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;z-index:999;padding:20px;
+}
+.modal-overlay.active{display:flex;}
+
+.checkout-modal{
+  background:var(--white);width:100%;max-width:480px;border-radius:var(--radius);
+  padding:28px;box-shadow:0 20px 50px rgba(0,0,0,0.3);position:relative;
+}
+.modal-close{
+  position:absolute;top:16px;right:16px;background:none;border:none;
+  font-size:20px;cursor:pointer;color:var(--ink-soft);
+}
+.modal-title{font-family:'Cinzel',serif;font-size:20px;color:var(--night);margin-bottom:16px;}
+
+.payment-option{
+  border:1.5px solid rgba(43,27,46,0.12);border-radius:12px;padding:12px 16px;
+  margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;
+  cursor:pointer;transition:border-color .2s;
+}
+.payment-option:hover, .payment-option.selected{
+  border-color:var(--saffron-deep);background:var(--cream-2);
+}
+.payment-left{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;}
+
+.btn-pay-confirm{
+  width:100%;background:var(--green);color:#fff;border:none;
+  padding:14px;border-radius:999px;font-size:15px;font-weight:700;
+  margin-top:16px;cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo"><span class="mark">✦</span> Jonmochakra</a>
+    <nav class="nav-links">
+      <a href="interface.html">Interface</a>
+      <a href="services.html">Services</a>
+      <a href="talknow.html">Astrologers</a>
+      <a href="shop.html" class="active">Shop</a>
+    </nav>
+    <a href="cart.html" class="cart-icon-btn active">
+      🛒 Cart <span class="cart-badge" id="cartCount">2</span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <div class="cart-header-banner">
+    <h1 class="cart-title">Your Shopping Cart</h1>
+    <a href="shop.html" class="back-to-shop">← Continue Shopping</a>
+  </div>
+
+  <section class="cart-container">
+    
+    <!-- LEFT: CART ITEMS -->
+    <div class="cart-items-wrapper" id="cartItemsList">
+      
+      <!-- Cart Item 1 -->
+      <div class="cart-card" id="item-101">
+        <img class="cart-item-img" src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=300&auto=format&fit=crop&q=80" alt="Blue Sapphire">
+        <div class="item-details">
+          <div class="item-category">Certified Gemstone</div>
+          <div class="item-name">Certified Natural Ceylon Blue Sapphire (Neelam)</div>
+          <div class="item-meta">Weight: 4.25 Ratti • Lab Tested</div>
+          <div class="item-price-row">
+            <span class="price-current">₹<span class="unit-price" data-price="4999">4999</span></span>
+            <span class="price-mrp">₹6,500</span>
+            <span class="discount-tag">23% OFF</span>
+          </div>
+        </div>
+        <div class="item-controls">
+          <div class="qty-picker">
+            <button class="qty-btn" onclick="updateItemQty('item-101', -1)">-</button>
+            <div class="qty-val" id="qty-item-101">1</div>
+            <button class="qty-btn" onclick="updateItemQty('item-101', 1)">+</button>
+          </div>
+          <button class="btn-remove" onclick="removeItem('item-101')">🗑 Remove</button>
+        </div>
+      </div>
+
+      <!-- Cart Item 2 -->
+      <div class="cart-card" id="item-102">
+        <img class="cart-item-img" src="https://images.unsplash.com/photo-1611591475140-e3e78f9211c1?w=300&auto=format&fit=crop&q=80" alt="Chakra Bracelet">
+        <div class="item-details">
+          <div class="item-category">Bracelets</div>
+          <div class="item-name">7 Chakra Healing Crystal Bracelet</div>
+          <div class="item-meta">Size: Adjustable • Natural Stone</div>
+          <div class="item-price-row">
+            <span class="price-current">₹<span class="unit-price" data-price="799">799</span></span>
+            <span class="price-mrp">₹1,200</span>
+            <span class="discount-tag">33% OFF</span>
+          </div>
+        </div>
+        <div class="item-controls">
+          <div class="qty-picker">
+            <button class="qty-btn" onclick="updateItemQty('item-102', -1)">-</button>
+            <div class="qty-val" id="qty-item-102">1</div>
+            <button class="qty-btn" onclick="updateItemQty('item-102', 1)">+</button>
+          </div>
+          <button class="btn-remove" onclick="removeItem('item-102')">🗑 Remove</button>
+        </div>
+      </div>
+
+      <!-- VEDIC ENERGIZATION ADDON -->
+      <div class="addon-box">
+        <div class="addon-info">
+          <span class="addon-icon">🔱</span>
+          <div>
+            <div class="addon-title">Personalized Vedic Pran Pratishtha Ritual</div>
+            <div class="addon-sub">Performed by Head Priest with Name & Gotra chanting + Authenticity Certificate</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="addon-price">+ ₹500</span>
+          <input type="checkbox" id="addonCheck" onchange="recalculateTotals()" style="width:18px;height:18px;cursor:pointer;">
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT: ORDER SUMMARY -->
+    <div class="summary-wrapper">
+      <div class="summary-card">
+        <h2 class="summary-title">Order Summary</h2>
+
+        <!-- COUPON CODE -->
+        <div class="coupon-box">
+          <input type="text" class="coupon-input" id="couponInput" placeholder="Promo Code (e.g., VEDIC10)">
+          <button class="btn-apply-coupon" onclick="applyCoupon()">Apply</button>
+        </div>
+
+        <!-- PRICE BREAKDOWN -->
+        <div class="price-breakdown">
+          <div class="breakdown-row">
+            <span>Total Item MRP</span>
+            <span>₹<span id="summaryMRP">7,700</span></span>
+          </div>
+          <div class="breakdown-row discount">
+            <span>Discount Savings</span>
+            <span>- ₹<span id="summaryDiscount">1,902</span></span>
+          </div>
+          <div class="breakdown-row" id="couponRow" style="display:none;color:var(--green);">
+            <span>Coupon Discount (10%)</span>
+            <span>- ₹<span id="couponSavings">0</span></span>
+          </div>
+          <div class="breakdown-row" id="addonRow" style="display:none;">
+            <span>Vedic Ritual Add-on</span>
+            <span>+ ₹500</span>
+          </div>
+          <div class="breakdown-row">
+            <span>Shipping Charge</span>
+            <span style="color:var(--green);font-weight:600;">FREE</span>
+          </div>
+          <div class="breakdown-row total">
+            <span>Total Payable</span>
+            <span>₹<span id="summaryFinal">5,798</span></span>
+          </div>
+        </div>
+
+        <div class="delivery-estimate-badge">
+          🚚 Estimated Express Delivery: <strong>Tomorrow by 4 PM</strong>
+        </div>
+
+        <button class="btn-checkout" onclick="openPaymentModal()">Proceed to Checkout 🔒</button>
+
+        <div class="trust-badges">
+          <div>🛡️ 100% Secure</div>
+          <div>💎 Lab Certified</div>
+          <div>🔄 Easy Returns</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<!-- CHECKOUT PAYMENT MODAL -->
+<div class="modal-overlay" id="paymentModal">
+  <div class="checkout-modal">
+    <button class="modal-close" onclick="closePaymentModal()">✕</button>
+    <h2 class="modal-title">Select Payment Method</h2>
+    <p style="font-size:13px;color:var(--ink-soft);margin-bottom:16px;">Total Amount: <strong style="color:var(--night);font-size:16px;">₹<span id="modalTotal">5,798</span></strong></p>
+
+    <div class="payment-option selected" onclick="selectPayment(this)">
+      <div class="payment-left">📱 UPI / Google Pay / PhonePe</div>
+      <input type="radio" name="pay" checked>
+    </div>
+
+    <div class="payment-option" onclick="selectPayment(this)">
+      <div class="payment-left">💳 Credit / Debit Card</div>
+      <input type="radio" name="pay">
+    </div>
+
+    <div class="payment-option" onclick="selectPayment(this)">
+      <div class="payment-left">🏦 Net Banking</div>
+      <input type="radio" name="pay">
+    </div>
+
+    <div class="payment-option" onclick="selectPayment(this)">
+      <div class="payment-left">💵 Cash on Delivery (COD)</div>
+      <input type="radio" name="pay">
+    </div>
+
+    <button class="btn-pay-confirm" onclick="confirmOrder()">Pay & Confirm Order 🎉</button>
+  </div>
+</div>
+
+<script>
+let items = {
+  'item-101': { price: 4999, mrp: 6500, qty: 1 },
+  'item-102': { price: 799, mrp: 1200, qty: 1 }
+};
+
+let couponApplied = false;
+
+function updateItemQty(id, change) {
+  if (items[id]) {
+    items[id].qty = Math.max(1, items[id].qty + change);
+    document.getElementById(`qty-${id}`).innerText = items[id].qty;
+    recalculateTotals();
+  }
+}
+
+function removeItem(id) {
+  const card = document.getElementById(id);
+  if (card) {
+    card.remove();
+    delete items[id];
+    recalculateTotals();
+  }
+}
+
+function recalculateTotals() {
+  let totalMRP = 0;
+  let totalCurrentPrice = 0;
+  let totalQty = 0;
+
+  for (let key in items) {
+    totalMRP += items[key].mrp * items[key].qty;
+    totalCurrentPrice += items[key].price * items[key].qty;
+    totalQty += items[key].qty;
+  }
+
+  document.getElementById('cartCount').innerText = totalQty;
+
+  let discountSavings = totalMRP - totalCurrentPrice;
+  let addonCost = document.getElementById('addonCheck').checked ? 500 : 0;
+  
+  document.getElementById('addonRow').style.display = addonCost > 0 ? 'flex' : 'none';
+
+  let couponSavings = 0;
+  if (couponApplied) {
+    couponSavings = Math.round(totalCurrentPrice * 0.10);
+    document.getElementById('couponRow').style.display = 'flex';
+    document.getElementById('couponSavings').innerText = couponSavings;
+  }
+
+  let finalTotal = totalCurrentPrice - couponSavings + addonCost;
+
+  document.getElementById('summaryMRP').innerText = totalMRP.toLocaleString();
+  document.getElementById('summaryDiscount').innerText = discountSavings.toLocaleString();
+  document.getElementById('summaryFinal').innerText = finalTotal.toLocaleString();
+  document.getElementById('modalTotal').innerText = finalTotal.toLocaleString();
+
+  if (Object.keys(items).length === 0) {
+    document.getElementById('cartItemsList').innerHTML = `
+      <div style="background:var(--white);padding:40px;border-radius:var(--radius);text-align:center;color:var(--ink-soft);">
+        <h3>Your Cart is Empty 🛒</h3>
+        <p style="margin-top:8px;">Explore our collection of gemstones, bracelets, and spiritual items.</p>
+        <a href="shop.html" style="display:inline-block;margin-top:16px;background:var(--saffron-deep);color:#fff;padding:10px 20px;border-radius:999px;font-weight:600;">Return to Shop</a>
+      </div>
+    `;
+  }
+}
+
+function applyCoupon() {
+  const code = document.getElementById('couponInput').value.trim().toUpperCase();
+  if (code === 'VEDIC10') {
+    couponApplied = true;
+    alert('Coupon VEDIC10 applied successfully! You got 10% OFF.');
+    recalculateTotals();
+  } else {
+    alert('Invalid coupon code. Try using "VEDIC10".');
+  }
+}
+
+function openPaymentModal() {
+  if (Object.keys(items).length === 0) {
+    alert('Your cart is empty!');
+    return;
+  }
+  document.getElementById('paymentModal').classList.add('active');
+}
+
+function closePaymentModal() {
+  document.getElementById('paymentModal').classList.remove('active');
+}
+
+function selectPayment(element) {
+  document.querySelectorAll('.payment-option').forEach(opt => {
+    opt.classList.remove('selected');
+    opt.querySelector('input').checked = false;
+  });
+  element.classList.add('selected');
+  element.querySelector('input').checked = true;
+}
+
+function confirmOrder() {
+  alert('Order Placed Successfully! Thank you for choosing Jonmochakra. Confirmation details sent to your registered number.');
+  closePaymentModal();
+}
+</script>
+
+</body>
+</html>

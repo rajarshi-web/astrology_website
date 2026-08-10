@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jonmochakra — Talk to India's Trusted Astrologers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --saffron: #FF7A1A;
+      --saffron-deep: #E85D04;
+      --saffron-light: #FFB27A;
+      --night: #241B3A;
+      --night-2: #332352;
+      --gold: #D4AF37;
+      --cream: #FFF6EC;
+      --cream-2: #FFEEDD;
+      --ink: #2B1B2E;
+      --ink-soft: #6B5A6E;
+      --white: #FFFFFF;
+      --radius: 16px;
+      --shadow: 0 12px 30px rgba(43, 27, 46, 0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    .display {
+      font-family: 'Cinzel', serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--saffron-deep);
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      border: none;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--saffron), var(--saffron-deep));
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(232, 93, 4, 0.35);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--night);
+      border: 1.5px solid rgba(43, 27, 46, 0.2);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--saffron);
+      color: var(--saffron-deep);
+    }
+
+    /* ---------- HEADER ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 246, 236, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(43, 27, 46, 0.08);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--night);
+    }
+
+    .logo .mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--saffron), var(--gold), var(--saffron-deep), var(--saffron));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 16px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+
+    .nav-links a:hover {
+      color: var(--saffron-deep);
+    }
+
+    .nav-cta {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .nav-cta .btn {
+      padding: 10px 20px;
+      font-size: 13.5px;
+    }
+
+    @media(max-width:900px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      position: relative;
+      padding: 80px 24px 60px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 80% 20%, rgba(255, 122, 26, 0.10), transparent 55%),
+        radial-gradient(circle at 10% 80%, rgba(212, 175, 55, 0.12), transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+      position: relative;
+    }
+
+    @media(max-width:960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      line-height: 1.15;
+      color: var(--night);
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--saffron-deep);
+    }
+
+    .hero p.lede {
+      font-size: 17px;
+      color: var(--ink-soft);
+      max-width: 480px;
+      margin-bottom: 30px;
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 36px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats div {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-stats strong {
+      font-family: 'Cinzel', serif;
+      font-size: 24px;
+      color: var(--night);
+    }
+
+    .hero-stats span {
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      letter-spacing: .5px;
+    }
+
+    /* ---------- 3D CHAKRA ---------- */
+    .chakra-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1/1;
+      max-width: 480px;
+      margin: 0 auto;
+      perspective: 1400px;
+    }
+
+    .chakra-glow {
+      position: absolute;
+      inset: 6%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 178, 122, 0.55), rgba(212, 175, 55, 0.15) 55%, transparent 75%);
+      filter: blur(18px);
+      animation: pulseGlow 5s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+
+      0%,
+      100% {
+        opacity: .7;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.06);
+      }
+    }
+
+    .chakra-spin-wrap {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      animation: chakraSpin 22s linear infinite;
+    }
+
+    @keyframes chakraSpin {
+      0% {
+        transform: rotateX(58deg) rotateZ(0deg);
+      }
+
+      100% {
+        transform: rotateX(58deg) rotateZ(360deg);
+      }
+    }
+
+    .chakra-stage:hover .chakra-spin-wrap {
+      animation-play-state: paused;
+    }
+
+    .chakra-disc {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+    }
+
+    .chakra-disc svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .chakra-orbit {
+      position: absolute;
+      inset: -6%;
+      border-radius: 50%;
+      border: 1px dashed rgba(212, 175, 55, 0.45);
+      transform-style: preserve-3d;
+      animation: chakraSpin 34s linear infinite reverse;
+    }
+
+    .planet {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--saffron));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(232, 93, 4, 0.4);
+    }
+
+    .chakra-center-label {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: var(--night);
+      z-index: 5;
+    }
+
+    .chakra-center-label .om {
+      font-size: 34px;
+      color: var(--saffron-deep);
+      font-family: 'Cinzel', serif;
+    }
+
+    .chakra-center-label span {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--ink-soft);
+      margin-top: 2px;
+      text-transform: uppercase;
+    }
+
+    /* ---------- SECTION HEADERS ---------- */
+    .section {
+      padding: 80px 24px;
+    }
+
+    .section-head {
+      max-width: 640px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+
+    .section-head h2 {
+      font-size: 34px;
+      color: var(--night);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--ink-soft);
+      font-size: 15.5px;
+      line-height: 1.6;
+    }
+
+    .section-alt {
+      background: var(--white);
+    }
+
+    /* ---------- INTERFACES TABS ---------- */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(43, 27, 46, 0.15);
+      background: var(--white);
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--saffron), var(--saffron-deep));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 8px 18px rgba(232, 93, 4, 0.3);
+    }
+
+    .tab-panels {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    @media(max-width:800px) {
+      .tab-panel.active {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mock-card {
+      background: var(--night);
+      border-radius: var(--radius);
+      padding: 22px;
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .mock-card .mock-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .mock-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--saffron);
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    .mock-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .mock-row .tag {
+      background: var(--saffron);
+      color: #fff;
+      font-size: 10.5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .tab-copy h3 {
+      font-size: 24px;
+      color: var(--night);
+      margin-bottom: 12px;
+    }
+
+    .tab-copy p {
+      color: var(--ink-soft);
+      font-size: 15px;
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+
+    .tab-copy ul {
+      list-style: none;
+    }
+
+    .tab-copy li {
+      font-size: 14px;
+      color: var(--ink);
+      margin-bottom: 10px;
+      padding-left: 26px;
+      position: relative;
+    }
+
+    .tab-copy li::before {
+      content: '✦';
+      position: absolute;
+      left: 0;
+      color: var(--saffron-deep);
+    }
+
+    /* ---------- SERVICES ---------- */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    @media(max-width:800px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width:520px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      transition: transform .25s ease, box-shadow .25s ease;
+      border: 1px solid rgba(43, 27, 46, 0.05);
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 36px rgba(43, 27, 46, 0.16);
+    }
+
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--saffron-light), var(--saffron));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .service-card h3 {
+      font-size: 17px;
+      color: var(--night);
+      margin-bottom: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+    }
+
+    .service-card p {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+
+    /* ---------- ECOMMERCE ---------- */
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    @media(max-width:960px) {
+      .shop-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width:520px) {
+      .shop-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .product-card {
+      background: var(--cream);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(43, 27, 46, 0.06);
+      transition: transform .25s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .product-img {
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+      background: linear-gradient(135deg, var(--cream-2), #fff);
+    }
+
+    .product-body {
+      padding: 16px 18px 20px;
+    }
+
+    .product-body .cat {
+      font-size: 11px;
+      color: var(--saffron-deep);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 600;
+    }
+
+    .product-body h4 {
+      font-size: 15px;
+      color: var(--night);
+      margin: 6px 0 4px;
+      font-weight: 600;
+    }
+
+    .product-body .price {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--night);
+    }
+
+    .product-body .price span {
+      font-size: 12px;
+      color: var(--ink-soft);
+      text-decoration: line-through;
+      font-weight: 400;
+      margin-left: 6px;
+    }
+
+    .product-body .btn {
+      width: 100%;
+      justify-content: center;
+      margin-top: 12px;
+      padding: 10px;
+      font-size: 13px;
+    }
+
+    /* ---------- CTA BAND ---------- */
+    .cta-band {
+      background: linear-gradient(120deg, var(--night), var(--night-2));
+      border-radius: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 56px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-band::after {
+      content: '';
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 122, 26, 0.35), transparent 70%);
+    }
+
+    .cta-band h3 {
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    .cta-band p {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 14.5px;
+    }
+
+    /* ---------- MODAL STYLES ---------- */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(36, 27, 58, 0.65);
+      backdrop-filter: blur(6px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s ease;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .auth-modal {
+      background: var(--white);
+      border-radius: 24px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 20px 50px rgba(36, 27, 58, 0.25);
+      overflow: hidden;
+      transform: scale(0.92) translateY(20px);
+      transition: transform .3s ease;
+      position: relative;
+    }
+
+    .modal-overlay.active .auth-modal {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      border: none;
+      background: transparent;
+      font-size: 24px;
+      color: var(--ink-soft);
+      cursor: pointer;
+      z-index: 10;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .2s;
+    }
+
+    .modal-close:hover {
+      background: var(--cream-2);
+      color: var(--night);
+    }
+
+    .auth-header {
+      background: linear-gradient(135deg, var(--night), var(--night-2));
+      padding: 32px 32px 24px;
+      color: #fff;
+      text-align: center;
+    }
+
+    .auth-header h3 {
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .auth-header p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .auth-nav {
+      display: flex;
+      border-bottom: 1px solid rgba(43, 27, 46, 0.08);
+      background: var(--cream);
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 14px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--ink-soft);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      transition: all .2s ease;
+    }
+
+    .auth-tab.active {
+      color: var(--saffron-deep);
+      background: var(--white);
+      box-shadow: inset 0 -2px 0 var(--saffron-deep);
+    }
+
+    .auth-body {
+      padding: 28px 32px 36px;
+    }
+
+    .auth-form {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .auth-form.active {
+      display: flex;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(43, 27, 46, 0.15);
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--night);
+      outline: none;
+      transition: border-color .2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--saffron-deep);
+    }
+
+    .auth-footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      margin-top: 10px;
+    }
+
+    .auth-footer a {
+      color: var(--saffron-deep);
+      font-weight: 600;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: var(--night);
+      color: rgba(255, 255, 255, 0.7);
+      padding: 60px 24px 30px;
+      margin-top: 40px;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    @media(max-width:800px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .footer-grid h5 {
+      color: #fff;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .footer-grid ul {
+      list-style: none;
+    }
+
+    .footer-grid li {
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+
+    .footer-grid li a:hover {
+      color: var(--saffron-light);
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 24px auto 0;
+      font-size: 12.5px;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .notice {
+      max-width: 1100px;
+      margin: 0 auto 0;
+      background: #FFF3E0;
+      border: 1px solid rgba(232, 93, 4, 0.25);
+      border-radius: 14px;
+      padding: 16px 20px;
+      font-size: 13px;
+      color: #7a4a12;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="nav">
+      <div class="logo"><span class="mark">✦</span> Jonmochakra</div>
+      <nav class="nav-links">
+        <a href="interface.html">Interfaces</a>
+        <a href="service.html">Services</a>
+        <a href="talknow.html">Astrologers</a>
+        <a href="shop.html">Shop</a>
+      </nav>
+      <div class="nav-cta">
+        <button class="btn btn-ghost" onclick="openAuthModal('login')">Astrologer Login</button>
+        <button class="btn btn-primary" onclick="openAuthModal('register')">Talk Now</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Astrology · Yoga · Wellness</span>
+        <h1>Talk to real experts, guided by your <em>Jonmochakra</em>.</h1>
+        <p class="lede">Get instant clarity from India's verified astrologers, yoga instructors and dietitians — by
+          chat, call or video, whenever you need it.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="talknow.html">🔮 Chat with an Astrologer</a>
+          <a class="btn btn-ghost" href="talknow.html">📞 Book a Call</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>12,000+</strong><span>Verified Experts</span></div>
+          <div><strong>4.8★</strong><span>Average Rating</span></div>
+          <div><strong>2M+</strong><span>Consultations Done</span></div>
+        </div>
+      </div>
+
+      <div class="chakra-stage">
+        <div class="chakra-glow"></div>
+        <div class="chakra-orbit">
+          <div class="planet" style="top:-4%;left:48%;">☉</div>
+          <div class="planet" style="top:48%;left:-4%;">☽</div>
+          <div class="planet" style="top:48%;right:-4%;">♃</div>
+          <div class="planet" style="bottom:-4%;left:48%;">♂</div>
+        </div>
+        <div class="chakra-spin-wrap">
+          <div class="chakra-disc" id="chakraDisc"></div>
+        </div>
+        <div class="chakra-center-label">
+          <div class="om">ॐ</div>
+          <span>Janam Kundali</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="interfaces">
+    <div class="section-head">
+      <span class="eyebrow">One Platform, Three Worlds</span>
+      <h2>Built for everyone in the ecosystem</h2>
+      <p>Purpose-built experiences for the people who consult, the experts who guide, and the team who runs it all.</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="customer">Customer App</button>
+      <button class="tab-btn" data-tab="provider">Service Provider App</button>
+      <button class="tab-btn" data-tab="admin">Admin Console</button>
+    </div>
+
+    <div class="tab-panels">
+      <div class="tab-panel active" id="tab-customer">
+        <div class="mock-card">
+          <div class="mock-top"><strong>Book a Consultation</strong><span class="mock-dot"></span></div>
+          <div class="mock-row"><span>🔮 Pandit R. Sharma — Vedic Astrology</span><span class="tag">Online</span></div>
+          <div class="mock-row"><span>🧘 Anjali Rao — Yoga Instructor</span><span class="tag">4:30 PM</span></div>
+          <div class="mock-row"><span>🥗 Dr. Neha Kapoor — Dietitian</span><span class="tag">Tomorrow</span></div>
+          <div class="mock-row"><span>💬 Live Chat Bot — Quick Answers</span><span class="tag">24/7</span></div>
+        </div>
+        <div class="tab-copy">
+          <h3>For Customers</h3>
+          <p>Browse verified experts, check live availability and start a session in seconds — from your birth chart
+            reading to a personalised diet plan.</p>
+          <ul>
+            <li>Free daily horoscope & compatibility reports</li>
+            <li>Book, chat, call or video consult in one tap</li>
+            <li>Wallet, order history & saved kundalis</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-provider">
+        <div class="mock-card">
+          <div class="mock-top"><strong>Today's Schedule</strong><span class="mock-dot"></span></div>
+          <div class="mock-row"><span>09:30 · Video Call — Riya M.</span><span class="tag">Confirmed</span></div>
+          <div class="mock-row"><span>11:00 · Chat — Karan S.</span><span class="tag">Waiting</span></div>
+          <div class="mock-row"><span>02:00 · Course — Yoga Batch 4</span><span class="tag">6 seats</span></div>
+          <div class="mock-row"><span>Earnings this week</span><span class="tag">₹18,400</span></div>
+        </div>
+        <div class="tab-copy">
+          <h3>For Service Providers</h3>
+          <p>Astrologers, yoga instructors and dietitians manage their whole practice — availability, sessions and
+            earnings — from one dashboard.</p>
+          <ul>
+            <li>Set live/offline status & pricing per service</li>
+            <li>Host 1:1 sessions or course video-conferences</li>
+            <li>Track payouts, ratings and repeat clients</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-admin">
+        <div class="mock-card">
+          <div class="mock-top"><strong>Platform Overview</strong><span class="mock-dot"></span></div>
+          <div class="mock-row"><span>Active Sessions</span><span class="tag">312</span></div>
+          <div class="mock-row"><span>Pending Provider Approvals</span><span class="tag">7</span></div>
+          <div class="mock-row"><span>Store Orders Today</span><span class="tag">86</span></div>
+          <div class="mock-row"><span>Support Tickets Open</span><span class="tag">14</span></div>
+        </div>
+        <div class="tab-copy">
+          <h3>For Admins</h3>
+          <p>Full control over the marketplace — approve experts, moderate sessions, manage the store catalogue and
+            monitor revenue in real time.</p>
+          <ul>
+            <li>Provider verification & commission settings</li>
+            <li>E-commerce catalogue, orders & inventory</li>
+            <li>Analytics across bookings, calls and sales</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="services">
+    <div class="section-head">
+      <span class="eyebrow">What You Can Do</span>
+      <h2>Every way to connect with an expert</h2>
+      <p>Six ways to get guidance — pick whatever fits the moment.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">📅</div>
+        <h3>Appointment Booking</h3>
+        <p>Pick a time slot with any astrologer, yoga instructor or dietitian and get confirmed instantly.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🤖</div>
+        <h3>Chat Bot</h3>
+        <p>Get instant answers to quick astrology questions any time, day or night, before you book a human expert.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📞</div>
+        <h3>Phone Calls</h3>
+        <p>Prefer to talk? Connect over a private, in-app phone call — no numbers exchanged.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎥</div>
+        <h3>Video Calls</h3>
+        <p>Face-to-face consultations with screen-share for kundali walkthroughs and yoga demonstrations.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💬</div>
+        <h3>Live Chat</h3>
+        <p>Type your questions and get thoughtful, written guidance you can revisit any time.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎓</div>
+        <h3>Course Meetings</h3>
+        <p>Join group video-conference courses — yoga batches, astrology masterclasses, guided meal-planning.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="shop">
+    <div class="section-head">
+      <span class="eyebrow">Jonmochakra Store</span>
+      <h2>Gemstones, remedies & spiritual essentials</h2>
+      <p>Hand-picked, lab-certified products recommended by our astrologers.</p>
+    </div>
+    <div class="shop-grid">
+      <div class="product-card">
+        <div class="product-img">💎</div>
+        <div class="product-body">
+          <span class="cat">Gemstone</span>
+          <h4>Natural Yellow Sapphire</h4>
+          <div class="price">₹4,999 <span>₹6,500</span></div>
+          <button class="btn btn-primary" onclick="alert('Item added to cart!')">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">📿</div>
+        <div class="product-body">
+          <span class="cat">Rudraksha</span>
+          <h4>5 Mukhi Rudraksha Mala</h4>
+          <div class="price">₹1,299 <span>₹1,799</span></div>
+          <button class="btn btn-primary" onclick="alert('Item added to cart!')">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">🔯</div>
+        <div class="product-body">
+          <span class="cat">Yantra</span>
+          <h4>Sri Yantra — Copper</h4>
+          <div class="price">₹899 <span>₹1,200</span></div>
+          <button class="btn btn-primary" onclick="alert('Item added to cart!')">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">🕉️</div>
+        <div class="product-body">
+          <span class="cat">Report</span>
+          <h4>Detailed Kundali PDF Report</h4>
+          <div class="price">₹499</div>
+          <button class="btn btn-primary" onclick="alert('Item added to cart!')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="astrologers">
+    <div class="cta-band">
+      <div>
+        <h3>Your first chart reading is on us.</h3>
+        <p>New here? Get 5 free minutes with any astrologer, no card required.</p>
+      </div>
+      <a class="btn btn-primary" href="talknow.html">Start Free Session →</a>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="copyright-legal-notice"
+      style="background: #FFF0F0; border-left: 4px solid #D32F2F; padding: 16px; border-radius: 8px; font-size: 12.5px; color: #2B1B2E; line-height: 1.6;">
+      <p style="font-weight: 700; color: #D32F2F; margin-bottom: 6px; font-size: 13.5px;">
+        ⚠️ LEGAL NOTICE & PROPRIETARY WARNING
+      </p>
+      <p>
+        <strong>Designed &amp; Developed Exclusively by Rajarshi Mandal.</strong> All intellectual property, source
+        code, UI/UX designs, graphics, and interactive prototypes contained herein are the sole and exclusive property
+        of Rajarshi Mandal.
+      </p>
+      <p style="margin-top: 8px;">
+        <strong>UNAUTHORIZED USE STRICTLY PROHIBITED:</strong> No individual, entity, or third party has the right to
+        copy, reproduce, modify, distribute, reverse-engineer, host, or commercially exploit any part of this project
+        without prior explicit written permission from the owner.
+      </p>
+      <p style="margin-top: 8px; font-weight: 600; color: #B71C1C;">
+        <strong>LEGAL ACTION WARNING:</strong> Any unauthorized infringement, theft, or misuse will attract immediate
+        civil and criminal prosecution under the <em>Indian Copyright Act, 1957</em>, the <em>Information Technology
+          Act, 2000</em>, and criminal proceedings instituted under relevant provisions of the <strong>Bharatiya Nagarik
+          Suraksha Sanhita (BNSS), 2023</strong> and <strong>Bharatiya Nyaya Sanhita (BNS), 2023</strong>.
+      </p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="color:#fff;margin-bottom:12px;"><span class="mark">✦</span> Jonmochakra</div>
+        <p style="font-size:13.5px;max-width:260px;line-height:1.6;">Connecting you with verified astrologers, yoga
+          instructors and dietitians — anytime, anywhere.</p>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>For Experts</h5>
+        <ul>
+          <li><a href="#" onclick="openAuthModal('register'); return false;">Become a Provider</a></li>
+          <li><a href="#" onclick="openAuthModal('login'); return false;">Provider Login</a></li>
+          <li><a href="#">Guidelines</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Support</h5>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Jonmochakra. All rights reserved. Prototype design — not a live commercial
+      product.</div>
+  </footer>
+
+  <!-- ---------- AUTH MODAL ---------- -->
+  <div class="modal-overlay" id="authModalOverlay">
+    <div class="auth-modal">
+      <button class="modal-close" onclick="closeAuthModal()">&times;</button>
+      <div class="auth-header">
+        <div class="logo" style="color:#fff;justify-content:center;margin-bottom:8px;"><span class="mark">✦</span>
+          Jonmochakra</div>
+        <p>Connect with expert guidance & insight</p>
+      </div>
+      <div class="auth-nav">
+        <button class="auth-tab active" id="tabBtnLogin" onclick="switchAuthTab('login')">Log In</button>
+        <button class="auth-tab" id="tabBtnRegister" onclick="switchAuthTab('register')">Register</button>
+      </div>
+      <div class="auth-body">
+        <!-- LOGIN FORM -->
+        <form class="auth-form active" id="formLogin" onsubmit="handleAuthSubmit(event, 'Login')">
+          <div class="form-group">
+            <label>Account Type</label>
+            <select required>
+              <option value="customer">Customer / Seeker</option>
+              <option value="provider">Service Provider (Astrologer/Instructor)</option>
+              <option value="admin">Admin Panel</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Email or Mobile</label>
+            <input type="text" placeholder="e.g. +91 9876543210" required />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="justify-content:center;margin-top:8px;">Sign In</button>
+          <div class="auth-footer">
+            Don't have an account? <a href="#" onclick="switchAuthTab('register'); return false;">Register free</a>
+          </div>
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form class="auth-form" id="formRegister" onsubmit="handleAuthSubmit(event, 'Registration')">
+          <div class="form-group">
+            <label>Join As</label>
+            <select required>
+              <option value="customer">Customer (Get Consultations)</option>
+              <option value="provider">Service Provider (Offer Astrology / Yoga)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Enter your full name" required />
+          </div>
+          <div class="form-group">
+            <label>Mobile Number</label>
+            <input type="tel" placeholder="+91 98765 43210" required />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" placeholder="Create password" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="justify-content:center;margin-top:8px;">Create
+            Account</button>
+          <div class="auth-footer">
+            Already registered? <a href="#" onclick="switchAuthTab('login'); return false;">Log in here</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Tabs Interface Switcher
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Modal Logic
+    function openAuthModal(mode) {
+      document.getElementById('authModalOverlay').classList.add('active');
+      switchAuthTab(mode);
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModalOverlay').classList.remove('active');
+    }
+
+    function switchAuthTab(mode) {
+      const isLogin = mode === 'login';
+      document.getElementById('tabBtnLogin').classList.toggle('active', isLogin);
+      document.getElementById('tabBtnRegister').classList.toggle('active', !isLogin);
+      document.getElementById('formLogin').classList.toggle('active', isLogin);
+      document.getElementById('formRegister').classList.toggle('active', !isLogin);
+    }
+
+    function handleAuthSubmit(event, type) {
+      event.preventDefault();
+      alert(`${type} successful!`);
+      closeAuthModal();
+    }
+
+    // Close Modal when clicking outer backdrop
+    document.getElementById('authModalOverlay').addEventListener('click', (e) => {
+      if (e.target.id === 'authModalOverlay') {
+        closeAuthModal();
+      }
+    });
+
+    // Build the Jonmochakra (birth chakra) SVG wheel
+    (function () {
+      const size = 600, cx = size / 2, cy = size / 2;
+      const signs = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓'];
+      const rOuter = 280, rMid = 220, rInner = 150, rCore = 90;
+      let svg = `<svg viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="discGrad" cx="50%" cy="50%" r="70%">
+        <stop offset="0%" stop-color="#FFF3E2"/>
+        <stop offset="55%" stop-color="#FFD9A8"/>
+        <stop offset="100%" stop-color="#E85D04"/>
+      </radialGradient>
+      <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#D4AF37"/>
+        <stop offset="100%" stop-color="#FF7A1A"/>
+      </linearGradient>
+    </defs>
+    <circle cx="${cx}" cy="${cy}" r="${rOuter}" fill="url(#discGrad)" stroke="url(#ringGrad)" stroke-width="6"/>
+    <circle cx="${cx}" cy="${cy}" r="${rMid}" fill="none" stroke="#241B3A" stroke-width="2" opacity="0.25"/>
+    <circle cx="${cx}" cy="${cy}" r="${rInner}" fill="none" stroke="#241B3A" stroke-width="2" opacity="0.25"/>
+    <circle cx="${cx}" cy="${cy}" r="${rCore}" fill="#241B3A"/>
+  `;
+      for (let i = 0; i < 12; i++) {
+        const angle = (i * 30 - 90) * Math.PI / 180;
+        const midAngle = ((i * 30) + 15 - 90) * Math.PI / 180;
+        const x1 = cx + rCore * Math.cos(angle), y1 = cy + rCore * Math.sin(angle);
+        const x2 = cx + rOuter * Math.cos(angle), y2 = cy + rOuter * Math.sin(angle);
+        svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#241B3A" stroke-width="1.5" opacity="0.3"/>`;
+        const lx = cx + ((rOuter + rMid) / 2) * Math.cos(midAngle);
+        const ly = cy + ((rOuter + rMid) / 2) * Math.sin(midAngle);
+        svg += `<text x="${lx}" y="${ly}" font-size="28" fill="#241B3A" text-anchor="middle" dominant-baseline="middle" font-family="Cinzel, serif">${signs[i]}</text>`;
+        const nx = cx + ((rMid + rInner) / 2) * Math.cos(midAngle);
+        const ny = cy + ((rMid + rInner) / 2) * Math.sin(midAngle);
+        svg += `<text x="${nx}" y="${ny}" font-size="14" fill="#7a4a12" text-anchor="middle" dominant-baseline="middle" font-family="Poppins, sans-serif" opacity="0.7">${i + 1}</text>`;
+      }
+      svg += `<text x="${cx}" y="${cy}" font-size="34" fill="#FFD9A8" text-anchor="middle" dominant-baseline="middle" font-family="Cinzel, serif">ॐ</text>`;
+      svg += `</svg>`;
+      document.getElementById('chakraDisc').innerHTML = svg;
+    })();
+  </script>
+
+</body>
+
+</html>
